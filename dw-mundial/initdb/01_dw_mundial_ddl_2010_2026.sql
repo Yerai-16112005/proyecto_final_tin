@@ -318,7 +318,7 @@ CREATE TABLE stg.fifa26_partido (
   cod_local       CHAR(3), des_local VARCHAR(60),
   cod_visitante   CHAR(3), des_visitante VARCHAR(60),
   num_goles_local SMALLINT, num_goles_visitante SMALLINT,
-  des_penaltis    VARCHAR(30),
+  des_penaltis    VARCHAR(100),
   des_estadio     VARCHAR(80),
   _id_lote INTEGER, _fecha_carga TIMESTAMP DEFAULT now(), _hash_fila CHAR(64)
 );
@@ -338,7 +338,7 @@ CREATE TABLE stg.fifa26_remate (
   cod_equipo      CHAR(3) NOT NULL,
   des_jugador     VARCHAR(80),
   num_minuto      SMALLINT,
-  des_resultado   VARCHAR(40),
+  des_resultado   VARCHAR(100),
   _id_lote INTEGER, _fecha_carga TIMESTAMP DEFAULT now(), _hash_fila CHAR(64)
 );
 
