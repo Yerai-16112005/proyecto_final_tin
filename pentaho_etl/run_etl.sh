@@ -42,15 +42,21 @@ TRANSFORMACIONES=(
   "t_meta_xref_personas.ktr"
   # Fase 3: Dimensiones Data Warehouse
   "t_dw_dimensiones.ktr"
+  # Fase 4: Tablas de Hechos Data Warehouse
+  "t_dw_hechos_partidos.ktr"
+  "t_dw_hechos_partidos.ktr"
+  "t_dw_hechos_eventos.ktr"
 )
 
 TIMESTAMP="$(date +%Y%m%d_%H%M%S)"
 echo "=== Iniciando pipeline ETL ($TIMESTAMP) usando $PAN_BIN ==="
 
+STEP=0
 for ktr in "${TRANSFORMACIONES[@]}"; do
+  STEP=$((STEP + 1))
   KTR_PATH="$SCRIPT_DIR/$ktr"
-  LOG_FILE="$LOG_DIR/${ktr%.ktr}_$TIMESTAMP.log"
-  echo "--> Ejecutando $ktr ..."
+  LOG_FILE="$LOG_DIR/${STEP}_${ktr%.ktr}_$TIMESTAMP.log"
+  echo "--> [$STEP/${#TRANSFORMACIONES[@]}] Ejecutando $ktr ..."
   "$PAN_BIN" -file="$KTR_PATH" -level=Basic > "$LOG_FILE" 2>&1
   echo "    [OK] $ktr finalizado (log: logs/$(basename "$LOG_FILE"))"
 done
