@@ -25,7 +25,6 @@ for %%K in (
     t_stg_fjelstul.ktr
     t_stg_csv_extra.ktr
     t_stg_openfootball.ktr
-    t_stg_statsbomb.ktr
     t_meta_xref_entidades.ktr
     t_meta_xref_personas.ktr
     t_dw_dimensiones.ktr

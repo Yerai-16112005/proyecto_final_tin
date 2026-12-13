@@ -1,10 +1,10 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <transformation>
   <info>
     <name>t_meta_xref_personas</name>
-    <description />
-    <extended_description />
-    <trans_version />
+    <description/>
+    <extended_description/>
+    <trans_version/>
     <trans_type>Normal</trans_type>
     <trans_status>0</trans_status>
     <directory>/</directory>
@@ -12,12 +12,12 @@
     </parameters>
     <log>
       <trans-log-table>
-        <connection />
-        <schema />
-        <table />
-        <size_limit_lines />
-        <interval />
-        <timeout_days />
+        <connection/>
+        <schema/>
+        <table/>
+        <size_limit_lines/>
+        <interval/>
+        <timeout_days/>
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -42,37 +42,37 @@
           <id>LINES_READ</id>
           <enabled>Y</enabled>
           <name>LINES_READ</name>
-          <subject />
+          <subject/>
         </field>
         <field>
           <id>LINES_WRITTEN</id>
           <enabled>Y</enabled>
           <name>LINES_WRITTEN</name>
-          <subject />
+          <subject/>
         </field>
         <field>
           <id>LINES_UPDATED</id>
           <enabled>Y</enabled>
           <name>LINES_UPDATED</name>
-          <subject />
+          <subject/>
         </field>
         <field>
           <id>LINES_INPUT</id>
           <enabled>Y</enabled>
           <name>LINES_INPUT</name>
-          <subject />
+          <subject/>
         </field>
         <field>
           <id>LINES_OUTPUT</id>
           <enabled>Y</enabled>
           <name>LINES_OUTPUT</name>
-          <subject />
+          <subject/>
         </field>
         <field>
           <id>LINES_REJECTED</id>
           <enabled>Y</enabled>
           <name>LINES_REJECTED</name>
-          <subject />
+          <subject/>
         </field>
         <field>
           <id>ERRORS</id>
@@ -126,11 +126,11 @@
         </field>
       </trans-log-table>
       <perf-log-table>
-        <connection />
-        <schema />
-        <table />
-        <interval />
-        <timeout_days />
+        <connection/>
+        <schema/>
+        <table/>
+        <interval/>
+        <timeout_days/>
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -208,10 +208,10 @@
         </field>
       </perf-log-table>
       <channel-log-table>
-        <connection />
-        <schema />
-        <table />
-        <timeout_days />
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -274,10 +274,10 @@
         </field>
       </channel-log-table>
       <step-log-table>
-        <connection />
-        <schema />
-        <table />
-        <timeout_days />
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -350,10 +350,10 @@
         </field>
       </step-log-table>
       <metrics-log-table>
-        <connection />
-        <schema />
-        <table />
-        <timeout_days />
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -402,9 +402,9 @@
       </metrics-log-table>
     </log>
     <maxdate>
-      <connection />
-      <table />
-      <field />
+      <connection/>
+      <table/>
+      <field/>
       <offset>0.0</offset>
       <maxdiff>0.0</maxdiff>
     </maxdate>
@@ -415,7 +415,7 @@
     <feedback_shown>Y</feedback_shown>
     <feedback_size>50000</feedback_size>
     <using_thread_priorities>Y</using_thread_priorities>
-    <shared_objects_file />
+    <shared_objects_file/>
     <capture_step_performance>N</capture_step_performance>
     <step_performance_capturing_delay>1000</step_performance_capturing_delay>
     <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
@@ -431,7 +431,7 @@
     <created_date>2026/12/13 17:02:18.254</created_date>
     <modified_user>-</modified_user>
     <modified_date>2026/12/13 17:02:18.254</modified_date>
-    <key_for_session_key />
+    <key_for_session_key>H4sIAAAAAAAAAAMAAAAAAAAAAAA=</key_for_session_key>
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
@@ -445,9 +445,9 @@
     <port>5432</port>
     <username>bi_user</username>
     <password>Encrypted 2be98afc86ac59bbbbb18bd63c99dbdde</password>
-    <servername />
-    <data_tablespace />
-    <index_tablespace />
+    <servername/>
+    <data_tablespace/>
+    <index_tablespace/>
     <attributes>
       <attribute>
         <code>FORCE_IDENTIFIERS_TO_LOWERCASE</code>
@@ -502,26 +502,25 @@
   <step>
     <name>in_arbitros_xref</name>
     <type>TableInput</type>
-    <description />
+    <description/>
     <distribute>Y</distribute>
-    <custom_distribution />
+    <custom_distribution/>
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name />
+      <schema_name/>
     </partitioning>
     <connection>postgresql</connection>
     <sql>WITH ref_fjelstul AS (
   SELECT referee_id::varchar(60) AS id_arbitro_nk,
          TRIM(given_name || ' ' || family_name) AS nombre_completo,
          TRANSLATE(UPPER(TRIM(given_name || ' ' || family_name)),
-                   'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÑÇŠŽŁØÅ', 'AEIOUAEIOUAEIOUAEIOUNCSZLOA') AS nombre_norm,
+                   'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÑÇŠŽŁØÅİıι', 'AEIOUAEIOUAEIOUAEIOUNCSZLOAIII') AS nombre_norm,
          TRANSLATE(UPPER(TRIM(family_name)),
-                   'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÑÇŠŽŁØÅ', 'AEIOUAEIOUAEIOUAEIOUNCSZLOA') AS apellido_norm,
+                   'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÑÇŠŽŁØÅİıι', 'AEIOUAEIOUAEIOUAEIOUNCSZLOAIII') AS apellido_norm,
          UPPER(TRIM(country_name)) AS pais
     FROM stg.fjelstul_referees
 ),
--- 1. FJELSTUL (EXACTO)
 arb_fj AS (
   SELECT 'FJELSTUL'::varchar(20) AS cod_fuente,
          nombre_completo::varchar(120) AS des_clave_origen,
@@ -529,11 +528,10 @@ arb_fj AS (
          'EXACTO'::varchar(12) AS des_metodo
     FROM ref_fjelstul
 ),
--- 2. OPENFOOTBALL (cruce exacto -&gt; normalizado sin tildes/segundos nombres -&gt; nuevo R-2026-XXX)
 arb_of_distinct AS (
   SELECT DISTINCT TRIM(des_arbitro) AS des_clave_origen,
          TRANSLATE(UPPER(TRIM(des_arbitro)),
-                   'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÑÇŠŽŁØÅ', 'AEIOUAEIOUAEIOUAEIOUNCSZLOA') AS nombre_norm
+                   'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÑÇŠŽŁØÅİıι', 'AEIOUAEIOUAEIOUAEIOUNCSZLOAIII') AS nombre_norm
     FROM stg.of_partido
    WHERE des_arbitro IS NOT NULL AND TRIM(des_arbitro) &lt;&gt; ''
 ),
@@ -552,10 +550,12 @@ arb_of_match AS (
       SELECT id_arbitro_nk
         FROM ref_fjelstul f2
        WHERE f2.nombre_norm = o.nombre_norm
-          -- Coincide primer nombre + último apellido (ej. "Néstor Fabián Pitana" vs "Néstor Pitana")
           OR (SPLIT_PART(f2.nombre_norm, ' ', 1) = SPLIT_PART(o.nombre_norm, ' ', 1)
               AND f2.apellido_norm &lt;&gt; ''
               AND o.nombre_norm LIKE '%' || f2.apellido_norm || '%')
+          OR (SPLIT_PART(f2.nombre_norm, ' ', 1) = SPLIT_PART(o.nombre_norm, ' ', 1)
+              AND LENGTH(SPLIT_PART(o.nombre_norm, ' ', 2)) >= 5
+              AND f2.apellido_norm LIKE SPLIT_PART(o.nombre_norm, ' ', 2) || '%')
        LIMIT 1
     ) f_norm ON f_ex.id_arbitro_nk IS NULL
 ),
@@ -576,9 +576,9 @@ SELECT DISTINCT ON (cod_fuente, des_clave_origen)
     UNION ALL
     SELECT * FROM arb_of_final
   ) todo
- ORDER BY cod_fuente, des_clave_origen, des_metodo</sql>
+ ORDER BY cod_fuente, des_clave_origen, des_metodo;</sql>
     <limit>0</limit>
-    <lookup />
+    <lookup/>
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
     <lazy_conversion_active>N</lazy_conversion_active>
@@ -590,12 +590,12 @@ SELECT DISTINCT ON (cod_fuente, des_clave_origen)
         <name>cod_fuente</name>
         <length>20</length>
         <precision>-1</precision>
-        <origin>Entrada Tabla</origin>
+        <origin>in_arbitros_xref</origin>
         <comments>cod_fuente</comments>
-        <conversion_Mask />
+        <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol />
+        <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -613,12 +613,12 @@ SELECT DISTINCT ON (cod_fuente, des_clave_origen)
         <name>des_clave_origen</name>
         <length>120</length>
         <precision>-1</precision>
-        <origin>Entrada Tabla</origin>
+        <origin>in_arbitros_xref</origin>
         <comments>des_clave_origen</comments>
-        <conversion_Mask />
+        <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol />
+        <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -636,12 +636,12 @@ SELECT DISTINCT ON (cod_fuente, des_clave_origen)
         <name>id_arbitro_nk</name>
         <length>60</length>
         <precision>-1</precision>
-        <origin>Entrada Tabla</origin>
+        <origin>in_arbitros_xref</origin>
         <comments>id_arbitro_nk</comments>
-        <conversion_Mask />
+        <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol />
+        <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -659,12 +659,12 @@ SELECT DISTINCT ON (cod_fuente, des_clave_origen)
         <name>des_metodo</name>
         <length>12</length>
         <precision>-1</precision>
-        <origin>Entrada Tabla</origin>
+        <origin>in_arbitros_xref</origin>
         <comments>des_metodo</comments>
-        <conversion_Mask />
+        <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol />
+        <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -677,8 +677,8 @@ SELECT DISTINCT ON (cod_fuente, des_clave_origen)
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
     </row-meta>
-    <attributes />
-    <cluster_schema />
+    <attributes/>
+    <cluster_schema/>
     <remotesteps>
       <input>
       </input>
@@ -692,87 +692,30 @@ SELECT DISTINCT ON (cod_fuente, des_clave_origen)
     </GUI>
   </step>
   <step>
-    <name>out_xref_arbitro</name>
-    <type>InsertUpdate</type>
-    <description />
-    <distribute>Y</distribute>
-    <custom_distribution />
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name />
-    </partitioning>
-    <connection>postgresql</connection>
-    <commit>100</commit>
-    <update_bypassed>N</update_bypassed>
-    <lookup>
-      <schema>meta</schema>
-      <table>xref_arbitro</table>
-      <key>
-        <name>cod_fuente</name>
-        <field>cod_fuente</field>
-        <condition>=</condition>
-        <name2 />
-      </key>
-      <key>
-        <name>des_clave_origen</name>
-        <field>des_clave_origen</field>
-        <condition>=</condition>
-        <name2 />
-      </key>
-      <value>
-        <name>cod_fuente</name>
-        <rename>cod_fuente</rename>
-        <update>N</update>
-      </value>
-      <value>
-        <name>des_clave_origen</name>
-        <rename>des_clave_origen</rename>
-        <update>N</update>
-      </value>
-      <value>
-        <name>id_arbitro_nk</name>
-        <rename>id_arbitro_nk</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>des_metodo</name>
-        <rename>des_metodo</rename>
-        <update>Y</update>
-      </value>
-    </lookup>
-    <attributes />
-    <cluster_schema />
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>336</xloc>
-      <yloc>64</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
     <name>in_jugadores_xref</name>
     <type>TableInput</type>
-    <description />
+    <description/>
     <distribute>Y</distribute>
-    <custom_distribution />
+    <custom_distribution/>
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name />
+      <schema_name/>
     </partitioning>
     <connection>postgresql</connection>
     <sql>WITH jug_fjelstul AS (
   SELECT DISTINCT ON (p.player_id)
          p.player_id::varchar(60) AS id_jugador_nk,
          TRIM(COALESCE(NULLIF(p.given_name, 'not applicable') || ' ', '') || p.family_name) AS nombre_completo,
-         UPPER(TRANSLATE(TRIM(COALESCE(NULLIF(p.given_name, 'not applicable') || ' ', '') || p.family_name), CHR(193)||CHR(201)||CHR(205)||CHR(211)||CHR(218)||CHR(192)||CHR(200)||CHR(204)||CHR(210)||CHR(217)||CHR(196)||CHR(203)||CHR(207)||CHR(214)||CHR(220)||CHR(194)||CHR(202)||CHR(206)||CHR(212)||CHR(219)||CHR(209)||CHR(199)||CHR(352)||CHR(381)||CHR(321)||CHR(216)||CHR(197)||CHR(262)||CHR(268)||CHR(272)||CHR(225)||CHR(233)||CHR(237)||CHR(243)||CHR(250)||CHR(224)||CHR(232)||CHR(236)||CHR(242)||CHR(249)||CHR(228)||CHR(235)||CHR(239)||CHR(246)||CHR(252)||CHR(226)||CHR(234)||CHR(238)||CHR(244)||CHR(251)||CHR(241)||CHR(231)||CHR(353)||CHR(382)||CHR(322)||CHR(248)||CHR(229)||CHR(263)||CHR(269)||CHR(273), 'AEIOUAEIOUAEIOUAEIOUNCSZLOACCDAEIOAEIOUAEIOUAEIOUNCSZLOACCD')) AS nombre_norm,
-         UPPER(TRANSLATE(TRIM(p.family_name), CHR(193)||CHR(201)||CHR(205)||CHR(211)||CHR(218)||CHR(192)||CHR(200)||CHR(204)||CHR(210)||CHR(217)||CHR(196)||CHR(203)||CHR(207)||CHR(214)||CHR(220)||CHR(194)||CHR(202)||CHR(206)||CHR(212)||CHR(219)||CHR(209)||CHR(199)||CHR(352)||CHR(381)||CHR(321)||CHR(216)||CHR(197)||CHR(262)||CHR(268)||CHR(272)||CHR(225)||CHR(233)||CHR(237)||CHR(243)||CHR(250)||CHR(224)||CHR(232)||CHR(236)||CHR(242)||CHR(249)||CHR(228)||CHR(235)||CHR(239)||CHR(246)||CHR(252)||CHR(226)||CHR(234)||CHR(238)||CHR(244)||CHR(251)||CHR(241)||CHR(231)||CHR(353)||CHR(382)||CHR(322)||CHR(248)||CHR(229)||CHR(263)||CHR(269)||CHR(273), 'AEIOUAEIOUAEIOUAEIOUNCSZLOACCDAEIOAEIOUAEIOUAEIOUNCSZLOACCD')) AS apellido_norm,
+         REPLACE(REPLACE(UPPER(TRANSLATE(TRIM(COALESCE(NULLIF(p.given_name, 'not applicable') || ' ', '') || p.family_name),
+           'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÑÇŠŽŁØÅĆČĐİáéíóúàèìòùäëïöüâêîôûñçšžłøåćčđı',
+           'AEIOUAEIOUAEIOUAEIOUNCSZLOACCDIAEIOUAEIOUAEIOUAEIOUNCSZLOACCDI')), 'Æ', 'AE'), '-', ' ') AS nombre_norm,
+         REPLACE(REPLACE(UPPER(TRANSLATE(TRIM(p.family_name),
+           'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÑÇŠŽŁØÅĆČĐİáéíóúàèìòùäëïöüâêîôûñçšžłøåćčđı',
+           'AEIOUAEIOUAEIOUAEIOUNCSZLOACCDIAEIOUAEIOUAEIOUAEIOUNCSZLOACCDI')), 'Æ', 'AE'), '-', ' ') AS apellido_norm,
+         REPLACE(REPLACE(UPPER(TRANSLATE(TRIM(COALESCE(NULLIF(p.given_name, 'not applicable'), '')),
+           'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÑÇŠŽŁØÅĆČĐİáéíóúàèìòùäëïöüâêîôûñçšžłøåćčđı',
+           'AEIOUAEIOUAEIOUAEIOUNCSZLOACCDIAEIOUAEIOUAEIOUAEIOUNCSZLOACCDI')), 'Æ', 'AE'), '-', ' ') AS given_norm,
          t.team_code AS id_seleccion_nk
     FROM stg.fjelstul_players p
     LEFT JOIN stg.fjelstul_squads s ON s.player_id = p.player_id
@@ -831,13 +774,16 @@ of_jug_raw AS (
 of_jug_dedup AS (
   SELECT DISTINCT ON (des_clave_origen)
          des_clave_origen,
-         UPPER(TRANSLATE(TRIM(des_clave_origen), CHR(193)||CHR(201)||CHR(205)||CHR(211)||CHR(218)||CHR(192)||CHR(200)||CHR(204)||CHR(210)||CHR(217)||CHR(196)||CHR(203)||CHR(207)||CHR(214)||CHR(220)||CHR(194)||CHR(202)||CHR(206)||CHR(212)||CHR(219)||CHR(209)||CHR(199)||CHR(352)||CHR(381)||CHR(321)||CHR(216)||CHR(197)||CHR(262)||CHR(268)||CHR(272)||CHR(225)||CHR(233)||CHR(237)||CHR(243)||CHR(250)||CHR(224)||CHR(232)||CHR(236)||CHR(242)||CHR(249)||CHR(228)||CHR(235)||CHR(239)||CHR(246)||CHR(252)||CHR(226)||CHR(234)||CHR(238)||CHR(244)||CHR(251)||CHR(241)||CHR(231)||CHR(353)||CHR(382)||CHR(322)||CHR(248)||CHR(229)||CHR(263)||CHR(269)||CHR(273), 'AEIOUAEIOUAEIOUAEIOUNCSZLOACCDAEIOAEIOUAEIOUAEIOUNCSZLOACCD')) AS nombre_norm,
+         REPLACE(REPLACE(UPPER(TRANSLATE(TRIM(des_clave_origen),
+           'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÑÇŠŽŁØÅĆČĐİáéíóúàèìòùäëïöüâêîôûñçšžłøåćčđı',
+           'AEIOUAEIOUAEIOUAEIOUNCSZLOACCDIAEIOUAEIOUAEIOUAEIOUNCSZLOACCDI')), 'Æ', 'AE'), '-', ' ') AS nombre_norm,
          id_seleccion_nk
     FROM of_jug_raw
    ORDER BY des_clave_origen, id_seleccion_nk NULLS LAST
 ),
 of_jug_match AS (
   SELECT o.des_clave_origen,
+         o.nombre_norm,
          COALESCE(
            (SELECT f.id_jugador_nk FROM jug_fjelstul f
              WHERE f.nombre_norm = o.nombre_norm
@@ -849,22 +795,35 @@ of_jug_match AS (
            (SELECT f.id_jugador_nk FROM jug_fjelstul f
              WHERE o.id_seleccion_nk IS NOT NULL
                AND f.id_seleccion_nk = o.id_seleccion_nk
-               AND LENGTH(f.apellido_norm) &gt;= 4
+               AND LENGTH(SPLIT_PART(f.given_norm, ' ', 1)) >= 3
+               AND SPLIT_PART(f.given_norm, ' ', 1) = SPLIT_PART(o.nombre_norm, ' ', 1)
+               AND LENGTH(SPLIT_PART(f.apellido_norm, ' ', 1)) >= 4
+               AND o.nombre_norm LIKE '%' || SPLIT_PART(f.apellido_norm, ' ', 1) || '%'
+             LIMIT 1),
+           (SELECT f.id_jugador_nk FROM jug_fjelstul f
+             WHERE o.id_seleccion_nk IS NOT NULL
+               AND f.id_seleccion_nk = o.id_seleccion_nk
+               AND LENGTH(f.apellido_norm) >= 4
                AND o.nombre_norm LIKE '%' || f.apellido_norm || '%'
-               AND LEFT(f.nombre_norm, 1) = LEFT(o.nombre_norm, 1)
+               AND LEFT(f.nombre_norm, 3) = LEFT(o.nombre_norm, 3)
              LIMIT 1)
          ) AS nk_encontrada,
          CASE
-           WHEN EXISTS (
-             SELECT 1 FROM jug_fjelstul f WHERE f.nombre_norm = o.nombre_norm
-           ) THEN 'NORMALIZADO'
+           WHEN EXISTS (SELECT 1 FROM jug_fjelstul f WHERE f.nombre_norm = o.nombre_norm) THEN 'NORMALIZADO'
            WHEN EXISTS (
              SELECT 1 FROM jug_fjelstul f
               WHERE o.id_seleccion_nk IS NOT NULL
                 AND f.id_seleccion_nk = o.id_seleccion_nk
-                AND LENGTH(f.apellido_norm) &gt;= 4
-                AND o.nombre_norm LIKE '%' || f.apellido_norm || '%'
-                AND LEFT(f.nombre_norm, 1) = LEFT(o.nombre_norm, 1)
+                AND (
+                  (LENGTH(SPLIT_PART(f.given_norm, ' ', 1)) >= 3
+                   AND SPLIT_PART(f.given_norm, ' ', 1) = SPLIT_PART(o.nombre_norm, ' ', 1)
+                   AND LENGTH(SPLIT_PART(f.apellido_norm, ' ', 1)) >= 4
+                   AND o.nombre_norm LIKE '%' || SPLIT_PART(f.apellido_norm, ' ', 1) || '%')
+                  OR
+                  (LENGTH(f.apellido_norm) >= 4
+                   AND o.nombre_norm LIKE '%' || f.apellido_norm || '%'
+                   AND LEFT(f.nombre_norm, 3) = LEFT(o.nombre_norm, 3))
+                )
            ) THEN 'DIFUSO'
            ELSE 'NUEVO'
          END::varchar(12) AS des_metodo
@@ -875,7 +834,7 @@ xj_of AS (
          des_clave_origen::varchar(120) AS des_clave_origen,
          COALESCE(
            nk_encontrada,
-           'P-OF-' || LPAD(ROW_NUMBER() OVER (PARTITION BY (nk_encontrada IS NULL) ORDER BY des_clave_origen)::text, 4, '0')
+           'P-OF-' || LPAD(DENSE_RANK() OVER (PARTITION BY (nk_encontrada IS NULL) ORDER BY nombre_norm)::text, 4, '0')
          )::varchar(60) AS id_jugador_nk,
          des_metodo,
          CASE WHEN des_metodo = 'DIFUSO' THEN 0.850 ELSE 1.000 END::numeric(4,3) AS num_similitud,
@@ -884,9 +843,9 @@ xj_of AS (
 )
 SELECT cod_fuente, des_clave_origen, id_jugador_nk, des_metodo, num_similitud, es_revisado FROM xj_fj
 UNION ALL
-SELECT cod_fuente, des_clave_origen, id_jugador_nk, des_metodo, num_similitud, es_revisado FROM xj_of</sql>
+SELECT cod_fuente, des_clave_origen, id_jugador_nk, des_metodo, num_similitud, es_revisado FROM xj_of;</sql>
     <limit>0</limit>
-    <lookup />
+    <lookup/>
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
     <lazy_conversion_active>N</lazy_conversion_active>
@@ -900,10 +859,10 @@ SELECT cod_fuente, des_clave_origen, id_jugador_nk, des_metodo, num_similitud, e
         <precision>-1</precision>
         <origin>in_jugadores_xref</origin>
         <comments>cod_fuente</comments>
-        <conversion_Mask />
+        <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol />
+        <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -923,10 +882,10 @@ SELECT cod_fuente, des_clave_origen, id_jugador_nk, des_metodo, num_similitud, e
         <precision>-1</precision>
         <origin>in_jugadores_xref</origin>
         <comments>des_clave_origen</comments>
-        <conversion_Mask />
+        <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol />
+        <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -946,10 +905,10 @@ SELECT cod_fuente, des_clave_origen, id_jugador_nk, des_metodo, num_similitud, e
         <precision>-1</precision>
         <origin>in_jugadores_xref</origin>
         <comments>id_jugador_nk</comments>
-        <conversion_Mask />
+        <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol />
+        <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -969,10 +928,10 @@ SELECT cod_fuente, des_clave_origen, id_jugador_nk, des_metodo, num_similitud, e
         <precision>-1</precision>
         <origin>in_jugadores_xref</origin>
         <comments>des_metodo</comments>
-        <conversion_Mask />
+        <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol />
+        <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -995,7 +954,7 @@ SELECT cod_fuente, des_clave_origen, id_jugador_nk, des_metodo, num_similitud, e
         <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol />
+        <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1015,10 +974,10 @@ SELECT cod_fuente, des_clave_origen, id_jugador_nk, des_metodo, num_similitud, e
         <precision>-1</precision>
         <origin>in_jugadores_xref</origin>
         <comments>es_revisado</comments>
-        <conversion_Mask />
+        <conversion_Mask/>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol />
+        <currency_symbol/>
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1031,8 +990,8 @@ SELECT cod_fuente, des_clave_origen, id_jugador_nk, des_metodo, num_similitud, e
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
     </row-meta>
-    <attributes />
-    <cluster_schema />
+    <attributes/>
+    <cluster_schema/>
     <remotesteps>
       <input>
       </input>
@@ -1046,15 +1005,79 @@ SELECT cod_fuente, des_clave_origen, id_jugador_nk, des_metodo, num_similitud, e
     </GUI>
   </step>
   <step>
-    <name>out_xref_jugador</name>
+    <name>out_xref_arbitro</name>
     <type>InsertUpdate</type>
-    <description />
+    <description/>
     <distribute>Y</distribute>
-    <custom_distribution />
+    <custom_distribution/>
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name />
+      <schema_name/>
+    </partitioning>
+    <connection>postgresql</connection>
+    <commit>100</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>meta</schema>
+      <table>xref_arbitro</table>
+      <key>
+        <name>cod_fuente</name>
+        <field>cod_fuente</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>des_clave_origen</name>
+        <field>des_clave_origen</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>cod_fuente</name>
+        <rename>cod_fuente</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>des_clave_origen</name>
+        <rename>des_clave_origen</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>id_arbitro_nk</name>
+        <rename>id_arbitro_nk</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>des_metodo</name>
+        <rename>des_metodo</rename>
+        <update>Y</update>
+      </value>
+    </lookup>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>336</xloc>
+      <yloc>64</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>out_xref_jugador</name>
+    <type>InsertUpdate</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
     </partitioning>
     <connection>postgresql</connection>
     <commit>100</commit>
@@ -1066,13 +1089,13 @@ SELECT cod_fuente, des_clave_origen, id_jugador_nk, des_metodo, num_similitud, e
         <name>cod_fuente</name>
         <field>cod_fuente</field>
         <condition>=</condition>
-        <name2 />
+        <name2/>
       </key>
       <key>
         <name>des_clave_origen</name>
         <field>des_clave_origen</field>
         <condition>=</condition>
-        <name2 />
+        <name2/>
       </key>
       <value>
         <name>cod_fuente</name>
@@ -1105,8 +1128,8 @@ SELECT cod_fuente, des_clave_origen, id_jugador_nk, des_metodo, num_similitud, e
         <update>Y</update>
       </value>
     </lookup>
-    <attributes />
-    <cluster_schema />
+    <attributes/>
+    <cluster_schema/>
     <remotesteps>
       <input>
       </input>
@@ -1124,5 +1147,5 @@ SELECT cod_fuente, des_clave_origen, id_jugador_nk, des_metodo, num_similitud, e
   <slave-step-copy-partition-distribution>
   </slave-step-copy-partition-distribution>
   <slave_transformation>N</slave_transformation>
-  <attributes />
+  <attributes/>
 </transformation>
