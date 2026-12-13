@@ -554,7 +554,7 @@
   ),
   goles_of AS (
     SELECT
-      (p26.id_partido_nk || '-G' || LPAD(g.num_orden::text, 2, '0'))::varchar(40) AS id_gol_nk,
+      (p26.id_partido_nk || '-G' || g.num_lado || '-' || LPAD(g.num_orden::text, 2, '0'))::varchar(40) AS id_gol_nk,
       p26.id_partido_nk,
       p26.fecha,
       CASE WHEN g.num_lado = 1 THEN p26.cod_local ELSE p26.cod_visitante END AS cod_equipo_gol,
@@ -1309,7 +1309,7 @@
   ),
   tarjetas_of AS (
     SELECT
-      (p26.id_partido_nk || '-T' || LPAD(t.num_orden::text, 2, '0'))::varchar(40) AS id_tarjeta_nk,
+      (p26.id_partido_nk || '-T' || t.num_lado || '-' || LPAD(t.num_orden::text, 2, '0'))::varchar(40) AS id_tarjeta_nk,
       p26.id_partido_nk,
       p26.fecha,
       CASE WHEN t.num_lado = 1 THEN p26.cod_local ELSE p26.cod_visitante END AS cod_equipo,
