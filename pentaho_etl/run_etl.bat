@@ -29,6 +29,8 @@ for %%K in (
     t_meta_xref_entidades.ktr
     t_meta_xref_personas.ktr
     t_dw_dimensiones.ktr
+    t_dw_hechos_partido.ktr
+    t_dw_hechos_eventos.ktr
 ) do (
     echo --^> Ejecutando %%K ...
     call "%PAN_BIN%" /file:"%SCRIPT_DIR%%%K" /level:Basic > "%LOG_DIR%\%%~nK.log" 2>&1

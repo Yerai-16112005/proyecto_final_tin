@@ -8,7 +8,7 @@
 - **Motor:** Docker + PostgreSQL 16 (`dw_mundial_pg` | BD: `mundial` | Usuario: `bi_user`).
 - **Portabilidad y Ejecución Automatizada (`pentaho_etl/`):**
   - Todos los ficheros `.ktr` utilizan rutas relativas (`${Internal.Entry.Current.Directory}/../datos_origen/...`), funcionando sin cambios tanto en **Linux (Fedora)** como en **Windows**.
-  - Script de ejecución masiva de Staging: `pentaho_etl/run_etl.sh` (Linux, con autodetección y caché de `pan.sh` en `.pentaho_env`) y `pentaho_etl/run_etl.bat` (Windows).
+  - Scripts de ejecución automatizada: `pentaho_etl/run_etl.sh` (Linux, con autodetección y caché de `pan.sh` en `.pentaho_env`) y `pentaho_etl/run_etl.bat` (Windows).
 - **DDL (`initdb/01_dw_mundial_ddl_2010_2026.sql`):**
   - Esquema `meta`: **12 tablas** de gobierno y auditoría (`meta.etl_lote` inicializada con `id_lote = 1`, `meta.etl_fuente` con 6 fuentes, `meta.cfg_parametro` con 6 parámetros y `meta.dq_regla` con 27 reglas de calidad).
   - Esquema `stg`: **30 tablas** creadas y **100 % cargadas** (526.271 registros totales en staging).
@@ -58,21 +58,43 @@
 
 ---
 
-### 🔄 3. Estado Actual de `dw` y `meta`
+### ✅ 3. Fase Data Warehouse y Homologación Completada (`meta` y `dw`)
 
-#### Precargado por el DDL inicial
-- **Dimensiones estáticas completas:** `dw.d_fecha` (6.209), `dw.d_hora` (1.441), `dw.d_minuto` (181), `dw.d_fase` (7), `dw.d_tipo_gol` (3), `dw.d_tipo_tarjeta` (3).
-- **Registros comodín (`-1`):** `dw.d_arbitro` (`id_arbitro = -1`) y `dw.d_jugador` (`id_jugador = -1`).
+#### A. Homologación y Tablas Puente (`pentaho_etl/t_meta_xref.ktr`)
+- Pobladas las tablas puente (`meta.xref_seleccion`, `meta.xref_estadio`, `meta.xref_partido`, `meta.xref_arbitro` y `meta.xref_jugador`), unificando claves naturales entre *Fjelstul* (2010–2022), *OpenFootball* (2026), *StatsBomb*, *FIFA TC 2026* y las referencias manuales (`ref_*`).
 
-#### ⏳ Pendiente de desarrollar (`stg` $\rightarrow$ `dw` y `meta`)
-1. **Homologación y Tablas Puente (`pentaho_etl/t_meta_xref.ktr`):**
-   - Poblar `meta.xref_seleccion`, `meta.xref_estadio`, `meta.xref_partido`, `meta.xref_arbitro` y `meta.xref_jugador` unificando claves entre *Fjelstul*, *OpenFootball*, *StatsBomb*, *FIFA TC 2026* y los Excel manuales (`ref_*`).
-2. **Carga de Dimensiones Dinámicas (`pentaho_etl/t_dw_dimensiones.ktr`):**
-   - `dw.d_torneo` (ediciones 2010–2026).
-   - `dw.d_seleccion` (implementando **SCD Tipo 2** con `fecha_inicio_validez`, `fecha_fin_validez`, `es_version_actual` y `num_version`).
-   - `dw.d_estadio`, `dw.d_arbitro` y `dw.d_jugador` (conservando `id = -1`).
-   - Mini-dimensiones degeneradas: `dw.d_contexto_partido` y `dw.d_resultado`.
-3. **Carga de Tablas de Hechos (`pentaho_etl/t_dw_hechos_*.ktr`):**
-   - `dw.f_partido` (360 partidos), `dw.f_equipo_partido` (720 registros), `dw.f_gol`, `dw.f_tarjeta`, `dw.f_penalti_tanda` y `dw.f_participacion`.
-4. **Auditoría de Calidad y Cierre de Lote (`pentaho_etl/t_meta_dq.ktr`):**
-   - Evaluar las 27 reglas de `meta.dq_regla` registrando resultados en `meta.dq_resultado` y actualizando el estado del lote en `meta.etl_lote`.
+#### B. Dimensiones Estáticas y Dinámicas (`pentaho_etl/t_dw_dimensiones.ktr` + DDL)
+- **Dimensiones estáticas precargadas:** `dw.d_fecha` (6.209), `dw.d_hora` (1.441), `dw.d_minuto` (181), `dw.d_fase` (7), `dw.d_tipo_gol` (3), `dw.d_tipo_tarjeta` (3).
+- **Dimensiones dinámicas cargadas:**
+  - `dw.d_torneo`: 5 ediciones completas (Sudáfrica 2010, Brasil 2014, Rusia 2018, Catar 2022 y Norteamérica 2026).
+  - `dw.d_seleccion`: **SCD Tipo 2** implementada con control histórico (`fecha_inicio_validez`, `fecha_fin_validez`, `es_version_actual`, `num_version`).
+  - `dw.d_estadio`, `dw.d_arbitro` y `dw.d_jugador`: catálogo completo con registros comodín (`-1`) preservados para integridad referencial.
+  - **Mini-dimensiones degeneradas:** `dw.d_contexto_partido` y `dw.d_resultado`.
+
+#### C. Tablas de Hechos de Partido y Participación (`pentaho_etl/t_dw_hechos_partido.ktr`)
+Ejecución secuencial controlada mediante pasos de sincronización (*Block this step until steps finish*):
+| Tabla `dw` | Filas cargadas | Validaciones y cuadres verificados |
+| :--- | :---: | :--- |
+| `dw.f_partido` | **360** | 64 partidos/edición (2010–2022) + 104 (2026); `0` claves `-1` en selecciones, estadios o árbitros. |
+| `dw.f_equipo_partido` | **720** | 2 filas por partido (local/visitante), puntos de grupo, prórrogas, penaltis y disciplina. |
+| `dw.f_participacion` | **176** | 32 selecciones/edición (2010–2022) + 48 (2026); podios 2010–2026 y **965 goles totales** cuadrados al 100 % entre las 3 tablas. |
+
+#### D. Tablas de Hechos de Eventos (`pentaho_etl/t_dw_hechos_eventos.ktr`)
+| Tabla `dw` | Estado | Contenido cargado |
+| :--- | :---: | :--- |
+| `dw.f_gol` | ✅ Cargada | Goles reglamentarios, prórroga, penalti y propia puerta cruzados por partido, selección, jugador y minuto. |
+| `dw.f_tarjeta` | ✅ Cargada | Tarjetas amarillas, segundas amarillas y rojas directas por partido, selección, jugador, árbitro y minuto. |
+| `dw.f_penalti_tanda` | ✅ Cargada | Lanzamientos individuales de todas las tandas de penaltis (orden, lanzador, portero y desenlace). |
+
+---
+
+### 🚦 4. Siguientes Pasos (Cierre del Proyecto)
+
+1. **Auditoría de Calidad y Cierre de Lote (`pentaho_etl/t_meta_dq.ktr`):**
+   - Ejecutar las **27 reglas de calidad** definidas en `meta.dq_regla` sobre las tablas finales de `dw` y volcar los resultados en `meta.dq_resultado`.
+   - Actualizar el estado de ejecución y los totales procesados en `meta.etl_lote` (`id_lote = 1` $\rightarrow$ `FINALIZADO_OK`).
+2. **Orquestación Maestro (`pentaho_etl/j_etl_mundial_master.kjb` / `run_etl.*`):**
+   - Encadenar de extremo a extremo el flujo completo: `Staging` $\rightarrow$ `t_meta_xref` $\rightarrow$ `t_dw_dimensiones` $\rightarrow$ `t_dw_hechos_partido` $\rightarrow$ `t_dw_hechos_eventos` $\rightarrow$ `t_meta_dq`.
+3. **Capa Analítica, Minería y Visualización BI:**
+   - Validar la vista de minería `dw.v_mineria_partido` con los datos ya poblados.
+   - Conectar la herramienta de visualización (Power BI / Metabase / Superset) al esquema `dw` para construir los cuadros de mando ejecutivos (evolución histórica 2010–2026, rendimiento por confederación, disciplina, impacto del ranking FIFA y métricas del formato ampliado de 48 selecciones).
