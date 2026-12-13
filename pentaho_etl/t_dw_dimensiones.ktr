@@ -1,22 +1,22 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <transformation>
   <info>
     <name>t_dw_dimensiones</name>
-    <description/>
-    <extended_description/>
-    <trans_version/>
+    <description />
+    <extended_description />
+    <trans_version />
     <trans_type>Normal</trans_type>
     <directory>/</directory>
     <parameters>
     </parameters>
     <log>
       <trans-log-table>
-        <connection/>
-        <schema/>
-        <table/>
-        <size_limit_lines/>
-        <interval/>
-        <timeout_days/>
+        <connection />
+        <schema />
+        <table />
+        <size_limit_lines />
+        <interval />
+        <timeout_days />
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -41,37 +41,37 @@
           <id>LINES_READ</id>
           <enabled>Y</enabled>
           <name>LINES_READ</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>LINES_WRITTEN</id>
           <enabled>Y</enabled>
           <name>LINES_WRITTEN</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>LINES_UPDATED</id>
           <enabled>Y</enabled>
           <name>LINES_UPDATED</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>LINES_INPUT</id>
           <enabled>Y</enabled>
           <name>LINES_INPUT</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>LINES_OUTPUT</id>
           <enabled>Y</enabled>
           <name>LINES_OUTPUT</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>LINES_REJECTED</id>
           <enabled>Y</enabled>
           <name>LINES_REJECTED</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>ERRORS</id>
@@ -125,11 +125,11 @@
         </field>
       </trans-log-table>
       <perf-log-table>
-        <connection/>
-        <schema/>
-        <table/>
-        <interval/>
-        <timeout_days/>
+        <connection />
+        <schema />
+        <table />
+        <interval />
+        <timeout_days />
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -207,10 +207,10 @@
         </field>
       </perf-log-table>
       <channel-log-table>
-        <connection/>
-        <schema/>
-        <table/>
-        <timeout_days/>
+        <connection />
+        <schema />
+        <table />
+        <timeout_days />
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -273,10 +273,10 @@
         </field>
       </channel-log-table>
       <step-log-table>
-        <connection/>
-        <schema/>
-        <table/>
-        <timeout_days/>
+        <connection />
+        <schema />
+        <table />
+        <timeout_days />
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -349,10 +349,10 @@
         </field>
       </step-log-table>
       <metrics-log-table>
-        <connection/>
-        <schema/>
-        <table/>
-        <timeout_days/>
+        <connection />
+        <schema />
+        <table />
+        <timeout_days />
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -401,9 +401,9 @@
       </metrics-log-table>
     </log>
     <maxdate>
-      <connection/>
-      <table/>
-      <field/>
+      <connection />
+      <table />
+      <field />
       <offset>0.0</offset>
       <maxdiff>0.0</maxdiff>
     </maxdate>
@@ -414,7 +414,7 @@
     <feedback_shown>Y</feedback_shown>
     <feedback_size>50000</feedback_size>
     <using_thread_priorities>Y</using_thread_priorities>
-    <shared_objects_file/>
+    <shared_objects_file />
     <capture_step_performance>N</capture_step_performance>
     <step_performance_capturing_delay>1000</step_performance_capturing_delay>
     <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
@@ -430,7 +430,7 @@
     <created_date>2026/12/13 13:11:24.913</created_date>
     <modified_user>-</modified_user>
     <modified_date>2026/12/13 13:11:24.913</modified_date>
-    <key_for_session_key/>
+    <key_for_session_key />
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
@@ -444,9 +444,9 @@
     <port>5432</port>
     <username>bi_user</username>
     <password>Encrypted 2be98afc86ac59bbbbb18bd63c99dbdde</password>
-    <servername/>
-    <data_tablespace/>
-    <index_tablespace/>
+    <servername />
+    <data_tablespace />
+    <index_tablespace />
     <attributes>
       <attribute>
         <code>FORCE_IDENTIFIERS_TO_LOWERCASE</code>
@@ -526,13 +526,13 @@
   <step>
     <name>in_d_contexto_partido</name>
     <type>TableInput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <sql>SELECT
@@ -549,7 +549,7 @@ CROSS JOIN (VALUES (true), (false)) AS v4(es_misma_confederacion)
 CROSS JOIN (VALUES (true), (false)) AS v5(es_goleada)
 CROSS JOIN (VALUES (true), (false)) AS v6(es_hubo_expulsion);</sql>
     <limit>0</limit>
-    <lookup/>
+    <lookup />
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
     <lazy_conversion_active>N</lazy_conversion_active>
@@ -563,10 +563,10 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_hubo_expulsion);</sql>
         <precision>-1</precision>
         <origin>in_d_contexto_partido</origin>
         <comments>des_decidido_en</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -586,10 +586,10 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_hubo_expulsion);</sql>
         <precision>-1</precision>
         <origin>in_d_contexto_partido</origin>
         <comments>es_juega_anfitrion</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -609,10 +609,10 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_hubo_expulsion);</sql>
         <precision>-1</precision>
         <origin>in_d_contexto_partido</origin>
         <comments>es_hay_seleccion_top</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -632,10 +632,10 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_hubo_expulsion);</sql>
         <precision>-1</precision>
         <origin>in_d_contexto_partido</origin>
         <comments>es_misma_confederacion</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -655,10 +655,10 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_hubo_expulsion);</sql>
         <precision>-1</precision>
         <origin>in_d_contexto_partido</origin>
         <comments>es_goleada</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -678,10 +678,10 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_hubo_expulsion);</sql>
         <precision>-1</precision>
         <origin>in_d_contexto_partido</origin>
         <comments>es_hubo_expulsion</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -694,8 +694,8 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_hubo_expulsion);</sql>
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
     </row-meta>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -711,13 +711,13 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_hubo_expulsion);</sql>
   <step>
     <name>Insertar / Actualizar</name>
     <type>InsertUpdate</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <commit>100</commit>
@@ -729,37 +729,37 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_hubo_expulsion);</sql>
         <name>des_decidido_en</name>
         <field>des_decidido_en</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <key>
         <name>es_juega_anfitrion</name>
         <field>es_juega_anfitrion</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <key>
         <name>es_hay_seleccion_top</name>
         <field>es_hay_seleccion_top</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <key>
         <name>es_misma_confederacion</name>
         <field>es_misma_confederacion</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <key>
         <name>es_goleada</name>
         <field>es_goleada</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <key>
         <name>es_hubo_expulsion</name>
         <field>es_hubo_expulsion</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <value>
         <name>des_decidido_en</name>
@@ -792,8 +792,8 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_hubo_expulsion);</sql>
         <update>N</update>
       </value>
     </lookup>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -809,13 +809,13 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_hubo_expulsion);</sql>
   <step>
     <name>in_d_resultado</name>
     <type>TableInput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <sql>SELECT
@@ -832,7 +832,7 @@ CROSS JOIN (VALUES (true), (false)) AS v4(es_goleada)
 CROSS JOIN (VALUES ('Local'), ('Visitante')) AS v5(des_rol)
 CROSS JOIN (VALUES (true), (false)) AS v6(es_anfitrion);</sql>
     <limit>0</limit>
-    <lookup/>
+    <lookup />
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
     <lazy_conversion_active>N</lazy_conversion_active>
@@ -846,10 +846,10 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_anfitrion);</sql>
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>des_resultado</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -869,10 +869,10 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_anfitrion);</sql>
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>des_decidido_en</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -892,10 +892,10 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_anfitrion);</sql>
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>es_porteria_cero</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -915,10 +915,10 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_anfitrion);</sql>
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>es_goleada</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -938,10 +938,10 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_anfitrion);</sql>
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>des_rol</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -961,10 +961,10 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_anfitrion);</sql>
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>es_anfitrion</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -977,8 +977,8 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_anfitrion);</sql>
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
     </row-meta>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -994,13 +994,13 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_anfitrion);</sql>
   <step>
     <name>Insertar / Actualizar 2</name>
     <type>InsertUpdate</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <commit>100</commit>
@@ -1012,37 +1012,37 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_anfitrion);</sql>
         <name>des_resultado</name>
         <field>des_resultado</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <key>
         <name>des_decidido_en</name>
         <field>des_decidido_en</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <key>
         <name>es_porteria_cero</name>
         <field>es_porteria_cero</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <key>
         <name>es_goleada</name>
         <field>es_goleada</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <key>
         <name>des_rol</name>
         <field>des_rol</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <key>
         <name>es_anfitrion</name>
         <field>es_anfitrion</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <value>
         <name>des_resultado</name>
@@ -1075,8 +1075,8 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_anfitrion);</sql>
         <update>N</update>
       </value>
     </lookup>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1092,13 +1092,13 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_anfitrion);</sql>
   <step>
     <name>in_d_torneo</name>
     <type>TableInput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <sql>WITH base_fjelstul AS (
@@ -1117,7 +1117,7 @@ CROSS JOIN (VALUES (true), (false)) AS v6(es_anfitrion);</sql>
     t.start_date::date AS fecha_inicio,
     t.end_date::date AS fecha_fin,
     NULLIF(TRIM(t.winner), 'NA')::varchar(60) AS des_campeon,
-    CASE WHEN t.year::int >= 2020 THEN '2020s' ELSE '2010s' END::varchar(6) AS des_decada
+    CASE WHEN t.year::int &gt;= 2020 THEN '2020s' ELSE '2010s' END::varchar(6) AS des_decada
   FROM stg.fjelstul_tournaments t
   WHERE t.tournament_id IN ('WC-2010', 'WC-2014', 'WC-2018', 'WC-2022')
 ),
@@ -1138,8 +1138,8 @@ torneo_2026 AS (
     MAX(fecha) AS fecha_fin,
     (
       SELECT CASE
-        WHEN COALESCE(num_p1, num_et1, num_ft1) > COALESCE(num_p2, num_et2, num_ft2) THEN des_equipo1
-        WHEN COALESCE(num_p2, num_et2, num_ft2) > COALESCE(num_p1, num_et1, num_ft1) THEN des_equipo2
+        WHEN COALESCE(num_p1, num_et1, num_ft1) &gt; COALESCE(num_p2, num_et2, num_ft2) THEN des_equipo1
+        WHEN COALESCE(num_p2, num_et2, num_ft2) &gt; COALESCE(num_p1, num_et1, num_ft1) THEN des_equipo2
         ELSE NULL
       END
       FROM stg.of_partido
@@ -1156,7 +1156,7 @@ UNION ALL
 SELECT * FROM torneo_2026
 ORDER BY anyo;</sql>
     <limit>0</limit>
-    <lookup/>
+    <lookup />
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
     <lazy_conversion_active>N</lazy_conversion_active>
@@ -1170,10 +1170,10 @@ ORDER BY anyo;</sql>
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>id_torneo_nk</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1196,7 +1196,7 @@ ORDER BY anyo;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1216,10 +1216,10 @@ ORDER BY anyo;</sql>
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>des_torneo</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1239,10 +1239,10 @@ ORDER BY anyo;</sql>
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>des_paises_anfitriones</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1265,7 +1265,7 @@ ORDER BY anyo;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1288,7 +1288,7 @@ ORDER BY anyo;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1308,10 +1308,10 @@ ORDER BY anyo;</sql>
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>des_formato</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1334,7 +1334,7 @@ ORDER BY anyo;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1354,10 +1354,10 @@ ORDER BY anyo;</sql>
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>es_con_dieciseisavos</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1380,7 +1380,7 @@ ORDER BY anyo;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1403,7 +1403,7 @@ ORDER BY anyo;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1423,10 +1423,10 @@ ORDER BY anyo;</sql>
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>fecha_inicio</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1446,10 +1446,10 @@ ORDER BY anyo;</sql>
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>fecha_fin</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1469,10 +1469,10 @@ ORDER BY anyo;</sql>
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>des_campeon</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1492,10 +1492,10 @@ ORDER BY anyo;</sql>
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>des_decada</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1508,8 +1508,8 @@ ORDER BY anyo;</sql>
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
     </row-meta>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1525,13 +1525,13 @@ ORDER BY anyo;</sql>
   <step>
     <name>out_d_torneo</name>
     <type>InsertUpdate</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <commit>100</commit>
@@ -1543,7 +1543,7 @@ ORDER BY anyo;</sql>
         <name>id_torneo_nk</name>
         <field>id_torneo_nk</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <value>
         <name>id_torneo_nk</name>
@@ -1621,8 +1621,8 @@ ORDER BY anyo;</sql>
         <update>Y</update>
       </value>
     </lookup>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1638,13 +1638,13 @@ ORDER BY anyo;</sql>
   <step>
     <name>in_d_estadio</name>
     <type>TableInput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <sql>WITH estadios_norm AS (
@@ -1728,7 +1728,7 @@ SELECT
 FROM dedup
 ORDER BY id_estadio_nk;</sql>
     <limit>0</limit>
-    <lookup/>
+    <lookup />
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
     <lazy_conversion_active>N</lazy_conversion_active>
@@ -1742,10 +1742,10 @@ ORDER BY id_estadio_nk;</sql>
         <precision>-1</precision>
         <origin>in_d_estadio</origin>
         <comments>id_estadio_nk</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1765,10 +1765,10 @@ ORDER BY id_estadio_nk;</sql>
         <precision>-1</precision>
         <origin>in_d_estadio</origin>
         <comments>des_estadio</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1788,10 +1788,10 @@ ORDER BY id_estadio_nk;</sql>
         <precision>-1</precision>
         <origin>in_d_estadio</origin>
         <comments>des_estadio_fifa</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1811,10 +1811,10 @@ ORDER BY id_estadio_nk;</sql>
         <precision>-1</precision>
         <origin>in_d_estadio</origin>
         <comments>des_ciudad</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1834,10 +1834,10 @@ ORDER BY id_estadio_nk;</sql>
         <precision>-1</precision>
         <origin>in_d_estadio</origin>
         <comments>des_pais</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1857,10 +1857,10 @@ ORDER BY id_estadio_nk;</sql>
         <precision>-1</precision>
         <origin>in_d_estadio</origin>
         <comments>cod_pais_iso3</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1883,7 +1883,7 @@ ORDER BY id_estadio_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1906,7 +1906,7 @@ ORDER BY id_estadio_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1929,7 +1929,7 @@ ORDER BY id_estadio_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1952,7 +1952,7 @@ ORDER BY id_estadio_nk;</sql>
         <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1975,7 +1975,7 @@ ORDER BY id_estadio_nk;</sql>
         <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1995,10 +1995,10 @@ ORDER BY id_estadio_nk;</sql>
         <precision>-1</precision>
         <origin>in_d_estadio</origin>
         <comments>des_huso_horario</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2011,8 +2011,8 @@ ORDER BY id_estadio_nk;</sql>
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
     </row-meta>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2028,13 +2028,13 @@ ORDER BY id_estadio_nk;</sql>
   <step>
     <name>out_d_estadio</name>
     <type>InsertUpdate</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <commit>100</commit>
@@ -2046,7 +2046,7 @@ ORDER BY id_estadio_nk;</sql>
         <name>id_estadio_nk</name>
         <field>id_estadio_nk</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <value>
         <name>id_estadio_nk</name>
@@ -2109,8 +2109,8 @@ ORDER BY id_estadio_nk;</sql>
         <update>Y</update>
       </value>
     </lookup>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2126,13 +2126,13 @@ ORDER BY id_estadio_nk;</sql>
   <step>
     <name>in_d_arbitro</name>
     <type>TableInput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <sql>SELECT DISTINCT
@@ -2160,7 +2160,7 @@ SELECT DISTINCT
 FROM meta.xref_arbitro x
 WHERE x.des_metodo = 'NUEVO';</sql>
     <limit>0</limit>
-    <lookup/>
+    <lookup />
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
     <lazy_conversion_active>N</lazy_conversion_active>
@@ -2174,10 +2174,10 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <precision>-1</precision>
         <origin>in_d_arbitro</origin>
         <comments>id_arbitro_nk</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2197,10 +2197,10 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <precision>-1</precision>
         <origin>in_d_arbitro</origin>
         <comments>des_arbitro</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2220,10 +2220,10 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <precision>-1</precision>
         <origin>in_d_arbitro</origin>
         <comments>des_pais</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2243,10 +2243,10 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <precision>-1</precision>
         <origin>in_d_arbitro</origin>
         <comments>cod_confederacion</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2266,10 +2266,10 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <precision>-1</precision>
         <origin>in_d_arbitro</origin>
         <comments>des_genero</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2282,8 +2282,8 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
     </row-meta>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2299,13 +2299,13 @@ WHERE x.des_metodo = 'NUEVO';</sql>
   <step>
     <name>out_d_arbitro</name>
     <type>InsertUpdate</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <commit>100</commit>
@@ -2317,7 +2317,7 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <name>id_arbitro_nk</name>
         <field>id_arbitro_nk</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <value>
         <name>id_arbitro_nk</name>
@@ -2345,8 +2345,8 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <update>Y</update>
       </value>
     </lookup>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2362,21 +2362,21 @@ WHERE x.des_metodo = 'NUEVO';</sql>
   <step>
     <name>in_d_jugador</name>
     <type>TableInput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <sql>SELECT DISTINCT
   TRIM(p.player_id)::varchar(60) AS id_jugador_nk,
-  TRIM(COALESCE(NULLIF(p.given_name, 'NA'), '') || ' ' || COALESCE(NULLIF(p.family_name, 'NA'), ''))::varchar(80) AS des_jugador,
-  NULLIF(TRIM(p.given_name), 'NA')::varchar(60) AS des_nombre,
+  TRIM(COALESCE(NULLIF(NULLIF(p.given_name, 'not applicable'), 'NA'), '') || ' ' || COALESCE(NULLIF(p.family_name, 'NA'), ''))::varchar(80) AS des_jugador,
+  NULLIF(TRIM(NULLIF(p.given_name, 'not applicable')), 'NA')::varchar(60) AS des_nombre,
   NULLIF(TRIM(p.family_name), 'NA')::varchar(60) AS des_apellidos,
-  UPPER(TRIM(COALESCE(NULLIF(p.given_name, 'NA'), '') || ' ' || COALESCE(NULLIF(p.family_name, 'NA'), '')))::varchar(80) AS des_jugador_norm,
+  UPPER(TRIM(COALESCE(NULLIF(NULLIF(p.given_name, 'not applicable'), 'NA'), '') || ' ' || COALESCE(NULLIF(p.family_name, 'NA'), '')))::varchar(80) AS des_jugador_norm,
   NULLIF(TRIM(p.birth_date), 'NA')::date AS fecha_nacimiento,
   CASE
     WHEN p.goal_keeper = '1' THEN 'Portero'
@@ -2404,7 +2404,7 @@ SELECT DISTINCT
 FROM meta.xref_jugador x
 WHERE x.des_metodo = 'NUEVO';</sql>
     <limit>0</limit>
-    <lookup/>
+    <lookup />
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
     <lazy_conversion_active>N</lazy_conversion_active>
@@ -2418,10 +2418,10 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <precision>-1</precision>
         <origin>in_d_jugador</origin>
         <comments>id_jugador_nk</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2441,10 +2441,10 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <precision>-1</precision>
         <origin>in_d_jugador</origin>
         <comments>des_jugador</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2464,10 +2464,10 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <precision>-1</precision>
         <origin>in_d_jugador</origin>
         <comments>des_nombre</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2487,10 +2487,10 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <precision>-1</precision>
         <origin>in_d_jugador</origin>
         <comments>des_apellidos</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2510,10 +2510,10 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <precision>-1</precision>
         <origin>in_d_jugador</origin>
         <comments>des_jugador_norm</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2533,10 +2533,10 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <precision>-1</precision>
         <origin>in_d_jugador</origin>
         <comments>fecha_nacimiento</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2556,10 +2556,10 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <precision>-1</precision>
         <origin>in_d_jugador</origin>
         <comments>des_posicion</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2579,10 +2579,10 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <precision>-1</precision>
         <origin>in_d_jugador</origin>
         <comments>cod_fuente</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2595,8 +2595,8 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
     </row-meta>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2612,13 +2612,13 @@ WHERE x.des_metodo = 'NUEVO';</sql>
   <step>
     <name>out_d_jugador</name>
     <type>InsertUpdate</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <commit>100</commit>
@@ -2630,7 +2630,7 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <name>id_jugador_nk</name>
         <field>id_jugador_nk</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <value>
         <name>id_jugador_nk</name>
@@ -2673,8 +2673,8 @@ WHERE x.des_metodo = 'NUEVO';</sql>
         <update>Y</update>
       </value>
     </lookup>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2690,13 +2690,13 @@ WHERE x.des_metodo = 'NUEVO';</sql>
   <step>
     <name>in_d_seleccion</name>
     <type>TableInput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <sql>WITH todas_selecciones AS (
@@ -2778,7 +2778,7 @@ scd2 AS (
 SELECT * FROM scd2
 ORDER BY id_seleccion_nk, num_version;</sql>
     <limit>0</limit>
-    <lookup/>
+    <lookup />
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
     <lazy_conversion_active>N</lazy_conversion_active>
@@ -2792,10 +2792,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>id_seleccion_nk</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2815,10 +2815,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>id_fuente_nk</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2838,10 +2838,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>cod_iso3</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2861,10 +2861,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>cod_fifa</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2884,10 +2884,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>des_seleccion_epoca</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2907,10 +2907,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>des_seleccion</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2930,10 +2930,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>des_seleccion_es</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2953,10 +2953,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>des_seleccion_fifa</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2976,10 +2976,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>des_federacion</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2999,10 +2999,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>cod_confederacion</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3022,10 +3022,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>des_confederacion</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3045,10 +3045,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>des_region</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3068,10 +3068,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>des_nombre_anterior</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3091,10 +3091,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>fecha_inicio_validez</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3114,10 +3114,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>fecha_fin_validez</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3137,10 +3137,10 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <precision>-1</precision>
         <origin>in_d_seleccion</origin>
         <comments>es_version_actual</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3163,7 +3163,7 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3176,8 +3176,8 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
     </row-meta>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -3193,13 +3193,13 @@ ORDER BY id_seleccion_nk, num_version;</sql>
   <step>
     <name>out_d_seleccion</name>
     <type>InsertUpdate</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <commit>100</commit>
@@ -3211,13 +3211,13 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <name>id_seleccion_nk</name>
         <field>id_seleccion_nk</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <key>
         <name>num_version</name>
         <field>num_version</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <value>
         <name>id_seleccion_nk</name>
@@ -3305,8 +3305,8 @@ ORDER BY id_seleccion_nk, num_version;</sql>
         <update>N</update>
       </value>
     </lookup>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -3324,5 +3324,5 @@ ORDER BY id_seleccion_nk, num_version;</sql>
   <slave-step-copy-partition-distribution>
   </slave-step-copy-partition-distribution>
   <slave_transformation>N</slave_transformation>
-  <attributes/>
+  <attributes />
 </transformation>
