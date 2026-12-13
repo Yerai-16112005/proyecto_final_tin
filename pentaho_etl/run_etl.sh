@@ -31,15 +31,21 @@ fi
 echo "PAN_BIN=\"$PAN_BIN\"" > "$ENV_CACHE"
 
 TRANSFORMACIONES=(
+  # Fase 1: Staging
   "t_stg_referencias.ktr"
   "t_stg_fjelstul.ktr"
   "t_stg_csv_extra.ktr"
   "t_stg_openfootball.ktr"
   "t_stg_statsbomb.ktr"
+  # Fase 2: Tablas puente de resolución de entidades (Meta)
+  "t_meta_xref_entidades.ktr"
+  "t_meta_xref_personas.ktr"
+  # Fase 3: Dimensiones Data Warehouse
+  "t_dw_dimensiones.ktr"
 )
 
 TIMESTAMP="$(date +%Y%m%d_%H%M%S)"
-echo "=== Iniciando carga STAGING ($TIMESTAMP) usando $PAN_BIN ==="
+echo "=== Iniciando pipeline ETL ($TIMESTAMP) usando $PAN_BIN ==="
 
 for ktr in "${TRANSFORMACIONES[@]}"; do
   KTR_PATH="$SCRIPT_DIR/$ktr"
@@ -49,4 +55,4 @@ for ktr in "${TRANSFORMACIONES[@]}"; do
   echo "    [OK] $ktr finalizado (log: logs/$(basename "$LOG_FILE"))"
 done
 
-echo "=== Todas las transformaciones STAGING finalizaron correctamente ==="
+echo "=== Todas las transformaciones finalizaron correctamente ==="
