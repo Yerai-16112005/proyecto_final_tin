@@ -1,0 +1,4003 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>t_dw_hechos_partido</name>
+    <description/>
+    <extended_description/>
+    <trans_version/>
+    <trans_type>Normal</trans_type>
+    <directory>/</directory>
+    <parameters>
+    </parameters>
+    <log>
+      <trans-log-table>
+        <connection/>
+        <schema/>
+        <table/>
+        <size_limit_lines/>
+        <interval/>
+        <timeout_days/>
+        <field>
+          <id>ID_BATCH</id>
+          <enabled>Y</enabled>
+          <name>ID_BATCH</name>
+        </field>
+        <field>
+          <id>CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>CHANNEL_ID</name>
+        </field>
+        <field>
+          <id>TRANSNAME</id>
+          <enabled>Y</enabled>
+          <name>TRANSNAME</name>
+        </field>
+        <field>
+          <id>STATUS</id>
+          <enabled>Y</enabled>
+          <name>STATUS</name>
+        </field>
+        <field>
+          <id>LINES_READ</id>
+          <enabled>Y</enabled>
+          <name>LINES_READ</name>
+          <subject/>
+        </field>
+        <field>
+          <id>LINES_WRITTEN</id>
+          <enabled>Y</enabled>
+          <name>LINES_WRITTEN</name>
+          <subject/>
+        </field>
+        <field>
+          <id>LINES_UPDATED</id>
+          <enabled>Y</enabled>
+          <name>LINES_UPDATED</name>
+          <subject/>
+        </field>
+        <field>
+          <id>LINES_INPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_INPUT</name>
+          <subject/>
+        </field>
+        <field>
+          <id>LINES_OUTPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_OUTPUT</name>
+          <subject/>
+        </field>
+        <field>
+          <id>LINES_REJECTED</id>
+          <enabled>Y</enabled>
+          <name>LINES_REJECTED</name>
+          <subject/>
+        </field>
+        <field>
+          <id>ERRORS</id>
+          <enabled>Y</enabled>
+          <name>ERRORS</name>
+        </field>
+        <field>
+          <id>STARTDATE</id>
+          <enabled>Y</enabled>
+          <name>STARTDATE</name>
+        </field>
+        <field>
+          <id>ENDDATE</id>
+          <enabled>Y</enabled>
+          <name>ENDDATE</name>
+        </field>
+        <field>
+          <id>LOGDATE</id>
+          <enabled>Y</enabled>
+          <name>LOGDATE</name>
+        </field>
+        <field>
+          <id>DEPDATE</id>
+          <enabled>Y</enabled>
+          <name>DEPDATE</name>
+        </field>
+        <field>
+          <id>REPLAYDATE</id>
+          <enabled>Y</enabled>
+          <name>REPLAYDATE</name>
+        </field>
+        <field>
+          <id>LOG_FIELD</id>
+          <enabled>Y</enabled>
+          <name>LOG_FIELD</name>
+        </field>
+        <field>
+          <id>EXECUTING_SERVER</id>
+          <enabled>N</enabled>
+          <name>EXECUTING_SERVER</name>
+        </field>
+        <field>
+          <id>EXECUTING_USER</id>
+          <enabled>N</enabled>
+          <name>EXECUTING_USER</name>
+        </field>
+        <field>
+          <id>CLIENT</id>
+          <enabled>N</enabled>
+          <name>CLIENT</name>
+        </field>
+      </trans-log-table>
+      <perf-log-table>
+        <connection/>
+        <schema/>
+        <table/>
+        <interval/>
+        <timeout_days/>
+        <field>
+          <id>ID_BATCH</id>
+          <enabled>Y</enabled>
+          <name>ID_BATCH</name>
+        </field>
+        <field>
+          <id>SEQ_NR</id>
+          <enabled>Y</enabled>
+          <name>SEQ_NR</name>
+        </field>
+        <field>
+          <id>LOGDATE</id>
+          <enabled>Y</enabled>
+          <name>LOGDATE</name>
+        </field>
+        <field>
+          <id>TRANSNAME</id>
+          <enabled>Y</enabled>
+          <name>TRANSNAME</name>
+        </field>
+        <field>
+          <id>STEPNAME</id>
+          <enabled>Y</enabled>
+          <name>STEPNAME</name>
+        </field>
+        <field>
+          <id>STEP_COPY</id>
+          <enabled>Y</enabled>
+          <name>STEP_COPY</name>
+        </field>
+        <field>
+          <id>LINES_READ</id>
+          <enabled>Y</enabled>
+          <name>LINES_READ</name>
+        </field>
+        <field>
+          <id>LINES_WRITTEN</id>
+          <enabled>Y</enabled>
+          <name>LINES_WRITTEN</name>
+        </field>
+        <field>
+          <id>LINES_UPDATED</id>
+          <enabled>Y</enabled>
+          <name>LINES_UPDATED</name>
+        </field>
+        <field>
+          <id>LINES_INPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_INPUT</name>
+        </field>
+        <field>
+          <id>LINES_OUTPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_OUTPUT</name>
+        </field>
+        <field>
+          <id>LINES_REJECTED</id>
+          <enabled>Y</enabled>
+          <name>LINES_REJECTED</name>
+        </field>
+        <field>
+          <id>ERRORS</id>
+          <enabled>Y</enabled>
+          <name>ERRORS</name>
+        </field>
+        <field>
+          <id>INPUT_BUFFER_ROWS</id>
+          <enabled>Y</enabled>
+          <name>INPUT_BUFFER_ROWS</name>
+        </field>
+        <field>
+          <id>OUTPUT_BUFFER_ROWS</id>
+          <enabled>Y</enabled>
+          <name>OUTPUT_BUFFER_ROWS</name>
+        </field>
+      </perf-log-table>
+      <channel-log-table>
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
+        <field>
+          <id>ID_BATCH</id>
+          <enabled>Y</enabled>
+          <name>ID_BATCH</name>
+        </field>
+        <field>
+          <id>CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>CHANNEL_ID</name>
+        </field>
+        <field>
+          <id>LOG_DATE</id>
+          <enabled>Y</enabled>
+          <name>LOG_DATE</name>
+        </field>
+        <field>
+          <id>LOGGING_OBJECT_TYPE</id>
+          <enabled>Y</enabled>
+          <name>LOGGING_OBJECT_TYPE</name>
+        </field>
+        <field>
+          <id>OBJECT_NAME</id>
+          <enabled>Y</enabled>
+          <name>OBJECT_NAME</name>
+        </field>
+        <field>
+          <id>OBJECT_COPY</id>
+          <enabled>Y</enabled>
+          <name>OBJECT_COPY</name>
+        </field>
+        <field>
+          <id>REPOSITORY_DIRECTORY</id>
+          <enabled>Y</enabled>
+          <name>REPOSITORY_DIRECTORY</name>
+        </field>
+        <field>
+          <id>FILENAME</id>
+          <enabled>Y</enabled>
+          <name>FILENAME</name>
+        </field>
+        <field>
+          <id>OBJECT_ID</id>
+          <enabled>Y</enabled>
+          <name>OBJECT_ID</name>
+        </field>
+        <field>
+          <id>OBJECT_REVISION</id>
+          <enabled>Y</enabled>
+          <name>OBJECT_REVISION</name>
+        </field>
+        <field>
+          <id>PARENT_CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>PARENT_CHANNEL_ID</name>
+        </field>
+        <field>
+          <id>ROOT_CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>ROOT_CHANNEL_ID</name>
+        </field>
+      </channel-log-table>
+      <step-log-table>
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
+        <field>
+          <id>ID_BATCH</id>
+          <enabled>Y</enabled>
+          <name>ID_BATCH</name>
+        </field>
+        <field>
+          <id>CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>CHANNEL_ID</name>
+        </field>
+        <field>
+          <id>LOG_DATE</id>
+          <enabled>Y</enabled>
+          <name>LOG_DATE</name>
+        </field>
+        <field>
+          <id>TRANSNAME</id>
+          <enabled>Y</enabled>
+          <name>TRANSNAME</name>
+        </field>
+        <field>
+          <id>STEPNAME</id>
+          <enabled>Y</enabled>
+          <name>STEPNAME</name>
+        </field>
+        <field>
+          <id>STEP_COPY</id>
+          <enabled>Y</enabled>
+          <name>STEP_COPY</name>
+        </field>
+        <field>
+          <id>LINES_READ</id>
+          <enabled>Y</enabled>
+          <name>LINES_READ</name>
+        </field>
+        <field>
+          <id>LINES_WRITTEN</id>
+          <enabled>Y</enabled>
+          <name>LINES_WRITTEN</name>
+        </field>
+        <field>
+          <id>LINES_UPDATED</id>
+          <enabled>Y</enabled>
+          <name>LINES_UPDATED</name>
+        </field>
+        <field>
+          <id>LINES_INPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_INPUT</name>
+        </field>
+        <field>
+          <id>LINES_OUTPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_OUTPUT</name>
+        </field>
+        <field>
+          <id>LINES_REJECTED</id>
+          <enabled>Y</enabled>
+          <name>LINES_REJECTED</name>
+        </field>
+        <field>
+          <id>ERRORS</id>
+          <enabled>Y</enabled>
+          <name>ERRORS</name>
+        </field>
+        <field>
+          <id>LOG_FIELD</id>
+          <enabled>N</enabled>
+          <name>LOG_FIELD</name>
+        </field>
+      </step-log-table>
+      <metrics-log-table>
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
+        <field>
+          <id>ID_BATCH</id>
+          <enabled>Y</enabled>
+          <name>ID_BATCH</name>
+        </field>
+        <field>
+          <id>CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>CHANNEL_ID</name>
+        </field>
+        <field>
+          <id>LOG_DATE</id>
+          <enabled>Y</enabled>
+          <name>LOG_DATE</name>
+        </field>
+        <field>
+          <id>METRICS_DATE</id>
+          <enabled>Y</enabled>
+          <name>METRICS_DATE</name>
+        </field>
+        <field>
+          <id>METRICS_CODE</id>
+          <enabled>Y</enabled>
+          <name>METRICS_CODE</name>
+        </field>
+        <field>
+          <id>METRICS_DESCRIPTION</id>
+          <enabled>Y</enabled>
+          <name>METRICS_DESCRIPTION</name>
+        </field>
+        <field>
+          <id>METRICS_SUBJECT</id>
+          <enabled>Y</enabled>
+          <name>METRICS_SUBJECT</name>
+        </field>
+        <field>
+          <id>METRICS_TYPE</id>
+          <enabled>Y</enabled>
+          <name>METRICS_TYPE</name>
+        </field>
+        <field>
+          <id>METRICS_VALUE</id>
+          <enabled>Y</enabled>
+          <name>METRICS_VALUE</name>
+        </field>
+      </metrics-log-table>
+    </log>
+    <maxdate>
+      <connection/>
+      <table/>
+      <field/>
+      <offset>0.0</offset>
+      <maxdiff>0.0</maxdiff>
+    </maxdate>
+    <size_rowset>10000</size_rowset>
+    <sleep_time_empty>50</sleep_time_empty>
+    <sleep_time_full>50</sleep_time_full>
+    <unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown>
+    <feedback_size>50000</feedback_size>
+    <using_thread_priorities>Y</using_thread_priorities>
+    <shared_objects_file/>
+    <capture_step_performance>N</capture_step_performance>
+    <step_performance_capturing_delay>1000</step_performance_capturing_delay>
+    <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <dependencies>
+    </dependencies>
+    <partitionschemas>
+    </partitionschemas>
+    <slaveservers>
+    </slaveservers>
+    <clusterschemas>
+    </clusterschemas>
+    <created_user>-</created_user>
+    <created_date>2026/12/13 17:55:56.647</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/12/13 17:55:56.647</modified_date>
+    <key_for_session_key/>
+    <is_key_private>N</is_key_private>
+  </info>
+  <notepads>
+  </notepads>
+  <connection>
+    <name>PG_Mundial</name>
+    <server>localhost</server>
+    <type>POSTGRESQL</type>
+    <access>Native</access>
+    <database>mundial</database>
+    <port>5432</port>
+    <username>bi_user</username>
+    <password>Encrypted 2be98afc86ac59bbbbb18bd63c99dbdde</password>
+    <servername/>
+    <data_tablespace/>
+    <index_tablespace/>
+    <attributes>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_LOWERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_UPPERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>IS_CLUSTERED</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>PORT_NUMBER</code>
+        <attribute>5432</attribute>
+      </attribute>
+      <attribute>
+        <code>PRESERVE_RESERVED_WORD_CASE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>QUOTE_ALL_FIELDS</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_BOOLEAN_DATA_TYPE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_TIMESTAMP_DATA_TYPE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>USE_POOLING</code>
+        <attribute>N</attribute>
+      </attribute>
+    </attributes>
+  </connection>
+  <order>
+    <hop>
+      <from>in_f_equipo_partido</from>
+      <to>wait_f_partido</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>wait_f_partido</from>
+      <to>out_f_equipo_partido</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Entrada Tabla</from>
+      <to>wait_f_equipo_partido 2</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>in_f_partido</from>
+      <to>out_f_partido</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>wait_f_equipo_partido 2</from>
+      <to>out_f_participacion</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <step>
+    <name>in_f_partido</name>
+    <type>TableInput</type>
+    <description/>
+    <distribute>N</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>PG_Mundial</connection>
+    <sql>WITH top_teams AS (
+  SELECT DISTINCT cod_pais FROM stg.ranking_fifa WHERE num_puesto::int &lt;= 10
+),
+raw_partidos AS (
+  SELECT
+    m.match_id::varchar(40) AS id_partido_nk,
+    m.tournament_id::varchar(10) AS id_torneo_nk,
+    m.match_date::date AS fecha,
+    NULLIF(TRIM(m.match_time), 'NA')::varchar(10) AS hora_txt,
+    CASE LOWER(TRIM(m.stage_name))
+      WHEN 'group stage' THEN 'GRP'
+      WHEN 'round of 32' THEN 'R32'
+      WHEN 'round of 16' THEN 'R16'
+      WHEN 'quarter-finals' THEN 'QF'
+      WHEN 'semi-finals' THEN 'SF'
+      WHEN 'third-place match' THEN '3P'
+      WHEN 'final' THEN 'F'
+      ELSE 'GRP'
+    END AS id_fase_nk,
+    m.stadium_id::varchar(10) AS id_estadio_nk,
+    m.home_team_code::varchar(10) AS cod_local_nk,
+    m.away_team_code::varchar(10) AS cod_visitante_nk,
+    ra.referee_id::varchar(60) AS id_arbitro_nk,
+    ROW_NUMBER() OVER (PARTITION BY m.tournament_id ORDER BY m.match_date, m.match_time, m.match_id)::smallint AS num_partido,
+    NULLIF(NULLIF(TRIM(m.group_name), 'NA'), 'not applicable')::varchar(12) AS des_grupo,
+    m.home_team_score::smallint AS num_goles_local,
+    m.away_team_score::smallint AS num_goles_visitante,
+    (m.extra_time = '1') AS es_prorroga,
+    (m.penalty_shootout = '1') AS es_penaltis,
+    NULLIF(ah.num_asistencia, 0)::int AS num_asistencia,
+    COALESCE((
+      SELECT BOOL_OR(b.sending_off = '1')
+      FROM stg.fjelstul_bookings b
+      WHERE b.match_id = m.match_id
+    ), FALSE) AS es_hubo_expulsion,
+    COALESCE((
+      SELECT COUNT(*) FILTER (WHERE b.yellow_card = '1' OR b.second_yellow_card = '1')
+      FROM stg.fjelstul_bookings b
+      WHERE b.match_id = m.match_id
+    ), 0)::smallint AS num_amarillas,
+    COALESCE((
+      SELECT COUNT(*) FILTER (WHERE b.red_card = '1' OR b.second_yellow_card = '1')
+      FROM stg.fjelstul_bookings b
+      WHERE b.match_id = m.match_id
+    ), 0)::smallint AS num_rojas
+  FROM stg.fjelstul_matches m
+  LEFT JOIN LATERAL (
+    SELECT r.referee_id FROM stg.fjelstul_referee_appearances r
+    WHERE r.match_id = m.match_id LIMIT 1
+  ) ra ON TRUE
+  LEFT JOIN stg.ref_asistencia_historica ah ON ah.id_partido_nk = m.match_id
+  WHERE m.tournament_id IN ('WC-2010', 'WC-2014', 'WC-2018', 'WC-2022')
+
+  UNION ALL
+
+  SELECT
+    ('M-2026-' || LPAD(ROW_NUMBER() OVER (ORDER BY p.fecha, p.hora_local, p._clave_partido)::text, 3, '0'))::varchar(40) AS id_partido_nk,
+    'WC-2026'::varchar(10) AS id_torneo_nk,
+    p.fecha::date AS fecha,
+    NULLIF(TRIM(p.hora_local), '')::varchar(10) AS hora_txt,
+    CASE
+      WHEN LOWER(p.des_ronda) LIKE '%group%' THEN 'GRP'
+      WHEN LOWER(p.des_ronda) LIKE '%32%' THEN 'R32'
+      WHEN LOWER(p.des_ronda) LIKE '%16%' THEN 'R16'
+      WHEN LOWER(p.des_ronda) LIKE '%quarter%' THEN 'QF'
+      WHEN LOWER(p.des_ronda) LIKE '%semi%' THEN 'SF'
+      WHEN LOWER(p.des_ronda) LIKE '%third%' OR LOWER(p.des_ronda) LIKE '%3rd%' OR LOWER(p.des_ronda) LIKE '%place%' OR LOWER(p.des_ronda) LIKE '%bronze%' THEN '3P'
+      WHEN LOWER(p.des_ronda) LIKE '%final%' AND ROW_NUMBER() OVER (ORDER BY p.fecha, p.hora_local, p._clave_partido) = 103 THEN '3P'
+      WHEN LOWER(p.des_ronda) LIKE '%final%' THEN 'F'
+      ELSE 'GRP'
+    END AS id_fase_nk,
+    CASE
+      WHEN LOWER(TRIM(p.des_estadio)) LIKE '%guadalajara%' OR LOWER(TRIM(p.des_estadio)) LIKE '%akron%' OR LOWER(TRIM(p.des_estadio)) LIKE '%zapopan%' THEN 'S-2026-05'
+      WHEN LOWER(TRIM(p.des_estadio)) LIKE '%monterrey%' OR LOWER(TRIM(p.des_estadio)) LIKE '%bbva%' OR LOWER(TRIM(p.des_estadio)) LIKE '%guadalupe%' THEN 'S-2026-06'
+      ELSE xe.id_estadio_nk
+    END AS id_estadio_nk,
+    xl.id_seleccion_nk AS cod_local_nk,
+    xv.id_seleccion_nk AS cod_visitante_nk,
+    xa.id_arbitro_nk,
+    ROW_NUMBER() OVER (ORDER BY p.fecha, p.hora_local, p._clave_partido)::smallint AS num_partido,
+    CASE WHEN LOWER(p.des_ronda) LIKE '%group%' THEN COALESCE(SUBSTRING(TRIM(p.des_ronda) FROM 'Group [A-Z]'), LEFT(TRIM(p.des_ronda), 12))::varchar(12) ELSE NULL END AS des_grupo,
+    COALESCE(p.num_et1, p.num_ft1, 0)::smallint AS num_goles_local,
+    COALESCE(p.num_et2, p.num_ft2, 0)::smallint AS num_goles_visitante,
+    (p.num_et1 IS NOT NULL OR p.num_et2 IS NOT NULL) AS es_prorroga,
+    (p.num_p1 IS NOT NULL OR p.num_p2 IS NOT NULL) AS es_penaltis,
+    NULLIF(p.num_asistencia, 0)::int AS num_asistencia,
+    COALESCE((
+      SELECT BOOL_OR(UPPER(TRIM(t.cod_tipo)) IN ('R', 'Y/R', 'YR', 'RED', 'SECOND_YELLOW'))
+      FROM stg.of_tarjeta t
+      WHERE t._clave_partido = p._clave_partido
+    ), FALSE) AS es_hubo_expulsion,
+    COALESCE((
+      SELECT COUNT(*) FILTER (WHERE UPPER(TRIM(t.cod_tipo)) IN ('Y', 'Y/R', 'YR', 'YELLOW', 'SECOND_YELLOW'))
+      FROM stg.of_tarjeta t
+      WHERE t._clave_partido = p._clave_partido
+    ), 0)::smallint AS num_amarillas,
+    COALESCE((
+      SELECT COUNT(*) FILTER (WHERE UPPER(TRIM(t.cod_tipo)) IN ('R', 'Y/R', 'YR', 'RED', 'SECOND_YELLOW'))
+      FROM stg.of_tarjeta t
+      WHERE t._clave_partido = p._clave_partido
+    ), 0)::smallint AS num_rojas
+  FROM stg.of_partido p
+  LEFT JOIN meta.xref_seleccion xl ON xl.cod_fuente = 'OPENFOOTBALL' AND xl.des_clave_origen = TRIM(p.des_equipo1)
+  LEFT JOIN meta.xref_seleccion xv ON xv.cod_fuente = 'OPENFOOTBALL' AND xv.des_clave_origen = TRIM(p.des_equipo2)
+  LEFT JOIN meta.xref_estadio xe ON xe.cod_fuente = 'OPENFOOTBALL' AND xe.des_clave_origen = TRIM(p.des_estadio)
+  LEFT JOIN meta.xref_arbitro xa ON xa.cod_fuente = 'OPENFOOTBALL' AND xa.des_clave_origen = TRIM(p.des_arbitro)
+  WHERE p.anyo = 2026
+),
+enriquecido AS (
+  SELECT
+    rp.*,
+    dt.id_torneo,
+    dt.anyo,
+    dt.fecha_inicio AS torneo_inicio,
+    df.id_fecha,
+    COALESCE(dh.id_hora, -1)::smallint AS id_hora,
+    dfa.id_fase,
+    COALESCE(de.id_estadio, -1) AS id_estadio,
+    de.num_capacidad,
+    COALESCE(dsl.id_seleccion, -1) AS id_seleccion_local,
+    dsl.cod_confederacion AS conf_local,
+    COALESCE(dsv.id_seleccion, -1) AS id_seleccion_visitante,
+    dsv.cod_confederacion AS conf_visitante,
+    COALESCE(dar.id_arbitro, -1) AS id_arbitro,
+    rkl.num_puesto::smallint AS num_ranking_local,
+    rkv.num_puesto::smallint AS num_ranking_visitante,
+    EXISTS (
+      SELECT 1 FROM stg.fjelstul_host_countries hc
+      WHERE hc.tournament_id = rp.id_torneo_nk
+        AND hc.team_code IN (rp.cod_local_nk, rp.cod_visitante_nk)
+    ) OR (rp.id_torneo_nk = 'WC-2026' AND (rp.cod_local_nk IN ('CAN','MEX','USA') OR rp.cod_visitante_nk IN ('CAN','MEX','USA'))) AS es_juega_anfitrion,
+    (rp.cod_local_nk IN (SELECT cod_pais FROM top_teams) OR rp.cod_visitante_nk IN (SELECT cod_pais FROM top_teams)) AS es_hay_seleccion_top,
+    (dsl.cod_confederacion IS NOT NULL AND dsl.cod_confederacion = dsv.cod_confederacion) AS es_misma_confederacion,
+    (ABS(rp.num_goles_local - rp.num_goles_visitante) >= 3) AS es_goleada,
+    CASE
+      WHEN rp.es_penaltis THEN 'Penaltis'
+      WHEN rp.es_prorroga THEN 'Prórroga'
+      ELSE 'Tiempo reglamentario'
+    END AS des_decidido_en
+  FROM raw_partidos rp
+  JOIN dw.d_torneo dt ON dt.id_torneo_nk = rp.id_torneo_nk
+  JOIN dw.d_fecha df ON df.fecha = rp.fecha
+  LEFT JOIN dw.d_hora dh ON dh.hora_hhmm = LEFT(rp.hora_txt, 5)
+  JOIN dw.d_fase dfa ON dfa.id_fase_nk = rp.id_fase_nk
+  LEFT JOIN dw.d_estadio de ON de.id_estadio_nk = rp.id_estadio_nk
+  LEFT JOIN dw.d_seleccion dsl ON dsl.id_seleccion_nk = rp.cod_local_nk AND rp.fecha BETWEEN dsl.fecha_inicio_validez AND dsl.fecha_fin_validez
+  LEFT JOIN dw.d_seleccion dsv ON dsv.id_seleccion_nk = rp.cod_visitante_nk AND rp.fecha BETWEEN dsv.fecha_inicio_validez AND dsv.fecha_fin_validez
+  LEFT JOIN dw.d_arbitro dar ON dar.id_arbitro_nk = rp.id_arbitro_nk
+  LEFT JOIN LATERAL (
+    SELECT rk.num_puesto FROM stg.ranking_fifa rk
+    WHERE rk.cod_pais = rp.cod_local_nk AND rk.fecha_ranking &lt;= dt.fecha_inicio
+    ORDER BY rk.fecha_ranking DESC LIMIT 1
+  ) rkl ON TRUE
+  LEFT JOIN LATERAL (
+    SELECT rk.num_puesto FROM stg.ranking_fifa rk
+    WHERE rk.cod_pais = rp.cod_visitante_nk AND rk.fecha_ranking &lt;= dt.fecha_inicio
+    ORDER BY rk.fecha_ranking DESC LIMIT 1
+  ) rkv ON TRUE
+)
+SELECT
+  e.id_partido_nk,
+  e.id_fecha,
+  e.id_hora,
+  e.id_torneo,
+  e.id_fase,
+  e.id_estadio,
+  e.id_seleccion_local,
+  e.id_seleccion_visitante,
+  e.id_arbitro,
+  dc.id_contexto,
+  1 AS id_lote,
+  e.num_partido,
+  e.des_grupo,
+  CASE WHEN e.id_fase_nk = 'GRP' THEN CEIL(ROW_NUMBER() OVER (PARTITION BY e.id_torneo, e.des_grupo ORDER BY e.fecha, e.num_partido) / 2.0)::smallint ELSE NULL END AS num_jornada,
+  ((e.fecha - e.torneo_inicio) + 1)::smallint AS num_dia_torneo,
+  1::smallint AS num_partidos,
+  e.num_asistencia,
+  e.num_capacidad,
+  CASE WHEN e.num_asistencia IS NOT NULL AND e.num_capacidad > 0 THEN ROUND((e.num_asistencia::numeric / e.num_capacidad) * 100, 2) ELSE NULL END AS pct_ocupacion,
+  e.num_goles_local,
+  e.num_goles_visitante,
+  (e.num_goles_local + e.num_goles_visitante)::smallint AS num_goles_total,
+  ABS(e.num_goles_local - e.num_goles_visitante)::smallint AS num_dif_gol_abs,
+  CASE WHEN e.es_prorroga THEN 1::smallint ELSE 0::smallint END AS num_prorroga,
+  CASE WHEN e.es_penaltis THEN 1::smallint ELSE 0::smallint END AS num_tanda_penaltis,
+  CASE WHEN e.es_prorroga THEN 120::smallint ELSE 90::smallint END AS num_duracion_nominal,
+  e.num_amarillas,
+  e.num_rojas,
+  e.num_ranking_local,
+  e.num_ranking_visitante,
+  CASE WHEN e.num_ranking_local IS NOT NULL AND e.num_ranking_visitante IS NOT NULL THEN ABS(e.num_ranking_local - e.num_ranking_visitante)::smallint ELSE NULL END AS num_dif_ranking_abs,
+  CASE WHEN e.num_ranking_local IS NOT NULL AND e.num_ranking_visitante IS NOT NULL AND ABS(e.num_ranking_local - e.num_ranking_visitante) >= 20 THEN 1::smallint ELSE 0::smallint END AS num_partidos_desiguales,
+  CASE
+    WHEN e.num_ranking_local IS NOT NULL AND e.num_ranking_visitante IS NOT NULL AND (
+      (e.num_goles_local > e.num_goles_visitante AND (e.num_ranking_local - e.num_ranking_visitante) >= 15) OR
+      (e.num_goles_visitante > e.num_goles_local AND (e.num_ranking_visitante - e.num_ranking_local) >= 15)
+    ) THEN 1::smallint ELSE 0::smallint
+  END AS num_sorpresas
+FROM enriquecido e
+JOIN dw.d_contexto_partido dc
+  ON dc.des_decidido_en = e.des_decidido_en
+ AND dc.es_juega_anfitrion = e.es_juega_anfitrion
+ AND dc.es_hay_seleccion_top = e.es_hay_seleccion_top
+ AND dc.es_misma_confederacion = e.es_misma_confederacion
+ AND dc.es_goleada = e.es_goleada
+ AND dc.es_hubo_expulsion = e.es_hubo_expulsion
+ORDER BY e.id_partido_nk;</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <cached_row_meta_active>N</cached_row_meta_active>
+    <row-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>id_partido_nk</name>
+        <length>40</length>
+        <precision>-1</precision>
+        <origin>in_f_partido</origin>
+        <comments>id_partido_nk</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_fecha</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>id_fecha</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_hora</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>id_hora</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_torneo</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>id_torneo</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_fase</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>id_fase</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_estadio</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>id_estadio</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_seleccion_local</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>id_seleccion_local</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_seleccion_visitante</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>id_seleccion_visitante</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_arbitro</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>id_arbitro</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_contexto</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>id_contexto</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_lote</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>id_lote</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_partido</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_partido</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>des_grupo</name>
+        <length>2147483647</length>
+        <precision>-1</precision>
+        <origin>in_f_partido</origin>
+        <comments>des_grupo</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_jornada</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_jornada</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_dia_torneo</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_dia_torneo</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_partidos</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_partidos</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_asistencia</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_asistencia</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_capacidad</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_capacidad</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>BigNumber</type>
+        <storagetype>normal</storagetype>
+        <name>pct_ocupacion</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>in_f_partido</origin>
+        <comments>pct_ocupacion</comments>
+        <conversion_Mask>######0.0###################;-######0.0###################</conversion_Mask>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_goles_local</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_goles_local</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_goles_visitante</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_goles_visitante</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_goles_total</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_goles_total</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_dif_gol_abs</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_dif_gol_abs</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_prorroga</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_prorroga</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_tanda_penaltis</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_tanda_penaltis</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_duracion_nominal</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_duracion_nominal</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_amarillas</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_amarillas</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_rojas</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_rojas</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_ranking_local</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_ranking_local</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_ranking_visitante</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_ranking_visitante</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_dif_ranking_abs</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_dif_ranking_abs</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_partidos_desiguales</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_partidos_desiguales</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_sorpresas</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_partido</origin>
+        <comments>num_sorpresas</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+    </row-meta>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>200</xloc>
+      <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>in_f_equipo_partido</name>
+    <type>TableInput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>PG_Mundial</connection>
+    <sql>WITH fifa26_cod_map AS (
+  SELECT DISTINCT
+    TRIM(f.cod_local) AS cod_fifa,
+    xl.id_seleccion_nk
+  FROM stg.fifa26_partido f
+  JOIN meta.xref_seleccion xl ON xl.cod_fuente = 'FIFA_TC26' AND xl.des_clave_origen = TRIM(f.des_local)
+  UNION
+  SELECT DISTINCT
+    TRIM(f.cod_visitante) AS cod_fifa,
+    xv.id_seleccion_nk
+  FROM stg.fifa26_partido f
+  JOIN meta.xref_seleccion xv ON xv.cod_fuente = 'FIFA_TC26' AND xv.des_clave_origen = TRIM(f.des_visitante)
+),
+stats_sb AS (
+  SELECT
+    sp.anyo,
+    sp.fecha,
+    xl.id_seleccion_nk AS cod_local,
+    xv.id_seleccion_nk AS cod_visitante,
+    xe.id_seleccion_nk AS cod_equipo,
+    COUNT(*) FILTER (WHERE e.des_tipo = 'Shot' AND COALESCE(e.des_resultado_remate, '') &lt;&gt; 'Blocked')::smallint AS num_remates,
+    COUNT(*) FILTER (WHERE e.des_tipo = 'Shot' AND e.des_resultado_remate IN ('Goal', 'Saved', 'Saved Off Target', 'Saved to Post'))::smallint AS num_remates_puerta,
+    COUNT(*) FILTER (WHERE e.des_tipo = 'Foul Committed')::smallint AS num_faltas,
+    ROUND(
+      100.0 * SUM(COALESCE(e.num_duracion, 0)) FILTER (WHERE e.des_equipo_posesion = e.des_equipo)
+      / NULLIF(SUM(COALESCE(e.num_duracion, 0)), 0),
+      2
+    )::numeric(5,2) AS pct_posesion
+  FROM stg.sb_partido sp
+  JOIN stg.sb_evento e ON e.id_partido_sb = sp.id_partido_sb
+  JOIN meta.xref_seleccion xl ON xl.cod_fuente = 'STATSBOMB' AND xl.des_clave_origen = TRIM(sp.des_local)
+  JOIN meta.xref_seleccion xv ON xv.cod_fuente = 'STATSBOMB' AND xv.des_clave_origen = TRIM(sp.des_visitante)
+  JOIN meta.xref_seleccion xe ON xe.cod_fuente = 'STATSBOMB' AND xe.des_clave_origen = TRIM(e.des_equipo)
+  GROUP BY sp.anyo, sp.fecha, xl.id_seleccion_nk, xv.id_seleccion_nk, xe.id_seleccion_nk
+),
+stats_fifa26 AS (
+  SELECT
+    xp.id_partido_nk,
+    COALESCE(cm.id_seleccion_nk, TRIM(fe.cod_equipo)) AS cod_equipo,
+    MAX(CASE WHEN fe.des_metrica = 'Attempts at Goal (On Target)' THEN NULLIF(REGEXP_REPLACE(fe.des_valor_raw, '[^0-9.]', '', 'g'), '')::smallint END) AS num_remates_puerta,
+    MAX(CASE WHEN fe.des_metrica = 'Possession' THEN NULLIF(REGEXP_REPLACE(fe.des_valor_raw, '[^0-9.]', '', 'g'), '')::numeric(5,2) END) AS pct_posesion,
+    MAX(CASE WHEN fe.des_metrica = 'xG (Expected Goals)' THEN NULLIF(REGEXP_REPLACE(fe.des_valor_raw, '[^0-9.]', '', 'g'), '')::numeric(5,2) END) AS num_xg
+  FROM stg.fifa26_estadistica_equipo fe
+  JOIN meta.xref_partido xp ON xp.cod_fuente = 'FIFA_TC26' AND xp.des_clave_origen = fe.id_partido_fifa
+  LEFT JOIN fifa26_cod_map cm ON cm.cod_fifa = TRIM(fe.cod_equipo)
+  WHERE TRIM(fe.cod_equipo) &lt;&gt; 'CONTEST'
+  GROUP BY xp.id_partido_nk, COALESCE(cm.id_seleccion_nk, TRIM(fe.cod_equipo))
+),
+remates_fifa26 AS (
+  SELECT
+    xp.id_partido_nk,
+    COALESCE(cm.id_seleccion_nk, TRIM(r.cod_equipo)) AS cod_equipo,
+    COUNT(*)::smallint AS num_remates
+  FROM stg.fifa26_remate r
+  JOIN meta.xref_partido xp ON xp.cod_fuente = 'FIFA_TC26' AND xp.des_clave_origen = r.id_partido_fifa
+  LEFT JOIN fifa26_cod_map cm ON cm.cod_fifa = TRIM(r.cod_equipo)
+  GROUP BY xp.id_partido_nk, COALESCE(cm.id_seleccion_nk, TRIM(r.cod_equipo))
+),
+tarjetas_equipo AS (
+  SELECT
+    b.match_id AS id_partido_nk,
+    TRIM(b.team_code) AS cod_equipo,
+    COUNT(*) FILTER (WHERE b.yellow_card = '1' AND COALESCE(b.second_yellow_card, '0') &lt;&gt; '1')::smallint AS num_amarillas,
+    COUNT(*) FILTER (WHERE b.red_card = '1' AND COALESCE(b.second_yellow_card, '0') &lt;&gt; '1')::smallint AS num_rojas_directas,
+    COUNT(*) FILTER (WHERE b.second_yellow_card = '1')::smallint AS num_dobles_amarillas
+  FROM stg.fjelstul_bookings b
+  WHERE b.tournament_id IN ('WC-2010', 'WC-2014', 'WC-2018', 'WC-2022')
+  GROUP BY b.match_id, TRIM(b.team_code)
+
+  UNION ALL
+
+  SELECT
+    xp.id_partido_nk,
+    xs.id_seleccion_nk AS cod_equipo,
+    COUNT(*) FILTER (WHERE TRIM(t.cod_tipo) = 'Y')::smallint AS num_amarillas,
+    COUNT(*) FILTER (WHERE TRIM(t.cod_tipo) = 'R')::smallint AS num_rojas_directas,
+    COUNT(*) FILTER (WHERE TRIM(t.cod_tipo) = 'Y/R')::smallint AS num_dobles_amarillas
+  FROM stg.of_tarjeta t
+  JOIN meta.xref_partido xp ON xp.cod_fuente = 'OPENFOOTBALL' AND xp.des_clave_origen = t._clave_partido
+  JOIN stg.of_partido o ON o._clave_partido = t._clave_partido
+  JOIN meta.xref_seleccion xs
+    ON xs.cod_fuente = 'OPENFOOTBALL'
+   AND xs.des_clave_origen = TRIM(CASE WHEN t.num_lado = 1 THEN o.des_equipo1 ELSE o.des_equipo2 END)
+  WHERE SPLIT_PART(t._clave_partido, '|', 1) = '2026'
+  GROUP BY xp.id_partido_nk, xs.id_seleccion_nk
+),
+penaltis_tanda AS (
+  SELECT
+    m.match_id AS id_partido_nk,
+    m.home_team_score_penalties::smallint AS pen_local,
+    m.away_team_score_penalties::smallint AS pen_visitante
+  FROM stg.fjelstul_matches m
+  WHERE m.tournament_id IN ('WC-2010', 'WC-2014', 'WC-2018', 'WC-2022')
+    AND m.penalty_shootout = '1'
+
+  UNION ALL
+
+  SELECT
+    xp.id_partido_nk,
+    o.num_p1::smallint AS pen_local,
+    o.num_p2::smallint AS pen_visitante
+  FROM stg.of_partido o
+  JOIN meta.xref_seleccion xl ON xl.cod_fuente = 'OPENFOOTBALL' AND xl.des_clave_origen = TRIM(o.des_equipo1)
+  JOIN meta.xref_seleccion xv ON xv.cod_fuente = 'OPENFOOTBALL' AND xv.des_clave_origen = TRIM(o.des_equipo2)
+  JOIN stg.fifa26_partido f
+    ON TO_DATE(TRIM(f.des_fecha_raw), 'DD Month YYYY') = o.fecha
+  JOIN meta.xref_seleccion fxl ON fxl.cod_fuente = 'FIFA_TC26' AND fxl.des_clave_origen = TRIM(f.des_local) AND fxl.id_seleccion_nk = xl.id_seleccion_nk
+  JOIN meta.xref_seleccion fxv ON fxv.cod_fuente = 'FIFA_TC26' AND fxv.des_clave_origen = TRIM(f.des_visitante) AND fxv.id_seleccion_nk = xv.id_seleccion_nk
+  JOIN meta.xref_partido xp ON xp.cod_fuente = 'FIFA_TC26' AND xp.des_clave_origen = f.id_partido_fifa
+  WHERE o.anyo = 2026 AND o.num_p1 IS NOT NULL
+),
+lados AS (
+  SELECT
+    p.id_partido_nk, p.id_fecha, p.id_hora, p.id_torneo, p.id_fase, p.id_estadio,
+    p.id_seleccion_local AS id_seleccion, p.id_seleccion_visitante AS id_seleccion_rival,
+    p.id_arbitro, 'Local'::varchar(10) AS des_rol, p.num_partido, p.des_grupo,
+    p.num_jornada, p.num_dia_torneo, p.num_goles_local AS gf, p.num_goles_visitante AS gc,
+    p.num_prorroga, p.num_tanda_penaltis, pt.pen_local AS pen_favor, pt.pen_visitante AS pen_contra,
+    p.num_duracion_nominal, p.num_ranking_local AS r_favor, p.num_ranking_visitante AS r_contra
+  FROM dw.f_partido p
+  LEFT JOIN penaltis_tanda pt ON pt.id_partido_nk = p.id_partido_nk
+
+  UNION ALL
+
+  SELECT
+    p.id_partido_nk, p.id_fecha, p.id_hora, p.id_torneo, p.id_fase, p.id_estadio,
+    p.id_seleccion_visitante AS id_seleccion, p.id_seleccion_local AS id_seleccion_rival,
+    p.id_arbitro, 'Visitante'::varchar(10) AS des_rol, p.num_partido, p.des_grupo,
+    p.num_jornada, p.num_dia_torneo, p.num_goles_visitante AS gf, p.num_goles_local AS gc,
+    p.num_prorroga, p.num_tanda_penaltis, pt.pen_visitante AS pen_favor, pt.pen_local AS pen_contra,
+    p.num_duracion_nominal, p.num_ranking_visitante AS r_favor, p.num_ranking_local AS r_contra
+  FROM dw.f_partido p
+  LEFT JOIN penaltis_tanda pt ON pt.id_partido_nk = p.id_partido_nk
+),
+calc AS (
+  SELECT
+    l.*,
+    s.id_seleccion_nk AS cod_equipo,
+    sr.id_seleccion_nk AS cod_rival,
+    t.anyo,
+    fe.fecha,
+    fa.es_eliminatoria,
+    CASE
+      WHEN l.gf > l.gc THEN 'Victoria'
+      WHEN l.gf &lt; l.gc THEN 'Derrota'
+      WHEN l.num_tanda_penaltis = 1 AND COALESCE(l.pen_favor, 0) > COALESCE(l.pen_contra, 0) THEN 'Victoria'
+      WHEN l.num_tanda_penaltis = 1 AND COALESCE(l.pen_favor, 0) &lt; COALESCE(l.pen_contra, 0) THEN 'Derrota'
+      ELSE 'Empate'
+    END::varchar(10) AS des_resultado,
+    CASE
+      WHEN l.num_tanda_penaltis = 1 THEN 'Penaltis'
+      WHEN l.num_prorroga = 1 THEN 'Prórroga'
+      ELSE 'Tiempo reglamentario'
+    END::varchar(20) AS des_decidido_en,
+    (l.gc = 0) AS es_porteria_cero,
+    (ABS(l.gf - l.gc) >= 3) AS es_goleada,
+    (
+      (t.anyo = 2010 AND s.id_seleccion_nk = 'RSA') OR
+      (t.anyo = 2014 AND s.id_seleccion_nk = 'BRA') OR
+      (t.anyo = 2018 AND s.id_seleccion_nk = 'RUS') OR
+      (t.anyo = 2022 AND s.id_seleccion_nk = 'QAT') OR
+      (t.anyo = 2026 AND s.id_seleccion_nk IN ('CAN','MEX','USA'))
+    ) AS es_anfitrion
+  FROM lados l
+  JOIN dw.d_seleccion s ON s.id_seleccion = l.id_seleccion
+  JOIN dw.d_seleccion sr ON sr.id_seleccion = l.id_seleccion_rival
+  JOIN dw.d_torneo t ON t.id_torneo = l.id_torneo
+  JOIN dw.d_fecha fe ON fe.id_fecha = l.id_fecha
+  JOIN dw.d_fase fa ON fa.id_fase = l.id_fase
+)
+SELECT
+  c.id_fecha, c.id_hora, c.id_torneo, c.id_fase, c.id_estadio,
+  c.id_seleccion, c.id_seleccion_rival, c.id_arbitro, dr.id_resultado,
+  1 AS id_lote, c.id_partido_nk, c.num_partido, c.des_grupo,
+  c.num_jornada, c.num_dia_torneo,
+  CASE
+    WHEN c.anyo = 2026 AND sf.cod_equipo IS NOT NULL THEN 'FIFA_TC'
+    WHEN c.anyo IN (2018, 2022) AND sb.cod_equipo IS NOT NULL THEN 'STATSBOMB'
+    ELSE 'SIN_DATOS'
+  END::varchar(12) AS des_fuente_stats,
+  1::smallint AS num_partidos,
+  c.gf AS num_goles_favor,
+  c.gc AS num_goles_contra,
+  (c.gf - c.gc)::smallint AS num_dif_gol,
+  CASE WHEN c.des_resultado = 'Victoria' THEN 1::smallint ELSE 0::smallint END AS num_victorias,
+  CASE WHEN c.des_resultado = 'Empate' THEN 1::smallint ELSE 0::smallint END AS num_empates,
+  CASE WHEN c.des_resultado = 'Derrota' THEN 1::smallint ELSE 0::smallint END AS num_derrotas,
+  CASE
+    WHEN c.es_eliminatoria THEN NULL::smallint
+    WHEN c.des_resultado = 'Victoria' THEN 3::smallint
+    WHEN c.des_resultado = 'Empate' THEN 1::smallint
+    ELSE 0::smallint
+  END AS num_puntos_grupo,
+  CASE WHEN c.gc = 0 THEN 1::smallint ELSE 0::smallint END AS num_porterias_cero,
+  c.num_prorroga,
+  c.num_tanda_penaltis,
+  c.pen_favor AS num_penaltis_tanda_favor,
+  c.pen_contra AS num_penaltis_tanda_contra,
+  c.num_duracion_nominal AS num_minutos_jugados,
+  COALESCE(te.num_amarillas, 0::smallint) AS num_amarillas,
+  COALESCE(te.num_rojas_directas, 0::smallint) AS num_rojas_directas,
+  COALESCE(te.num_dobles_amarillas, 0::smallint) AS num_dobles_amarillas,
+  (COALESCE(te.num_rojas_directas, 0) + COALESCE(te.num_dobles_amarillas, 0))::smallint AS num_expulsiones,
+  (COALESCE(te.num_amarillas, 0) * 1 + COALESCE(te.num_dobles_amarillas, 0) * 3 + COALESCE(te.num_rojas_directas, 0) * 4)::smallint AS num_puntos_disciplina,
+  COALESCE(rf.num_remates, sb.num_remates) AS num_remates,
+  COALESCE(sf.num_remates_puerta, sb.num_remates_puerta) AS num_remates_puerta,
+  COALESCE(sf.pct_posesion, sb.pct_posesion) AS pct_posesion,
+  sb.num_faltas,
+  sf.num_xg,
+  c.r_favor AS num_ranking_fifa,
+  c.r_contra AS num_ranking_fifa_rival,
+  (c.r_favor - c.r_contra)::smallint AS num_dif_ranking,
+  CASE WHEN c.des_resultado = 'Victoria' AND (c.r_favor - c.r_contra) >= 20 THEN 1::smallint ELSE 0::smallint END AS num_victorias_sorpresa
+FROM calc c
+JOIN dw.d_resultado dr
+  ON dr.des_resultado = c.des_resultado
+ AND dr.des_decidido_en = c.des_decidido_en
+ AND dr.es_porteria_cero = c.es_porteria_cero
+ AND dr.es_goleada = c.es_goleada
+ AND dr.des_rol = c.des_rol
+ AND dr.es_anfitrion = c.es_anfitrion
+LEFT JOIN tarjetas_equipo te ON te.id_partido_nk = c.id_partido_nk AND te.cod_equipo = c.cod_equipo
+LEFT JOIN stats_sb sb
+  ON sb.anyo = c.anyo
+ AND sb.fecha = c.fecha
+ AND sb.cod_equipo = c.cod_equipo
+ AND (sb.cod_local = c.cod_equipo OR sb.cod_visitante = c.cod_equipo)
+LEFT JOIN stats_fifa26 sf ON sf.id_partido_nk = c.id_partido_nk AND sf.cod_equipo = c.cod_equipo
+LEFT JOIN remates_fifa26 rf ON rf.id_partido_nk = c.id_partido_nk AND rf.cod_equipo = c.cod_equipo
+ORDER BY c.id_partido_nk, c.des_rol;</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <cached_row_meta_active>N</cached_row_meta_active>
+    <row-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_fecha</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>id_fecha</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_hora</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>id_hora</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_torneo</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>id_torneo</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_fase</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>id_fase</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_estadio</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>id_estadio</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_seleccion</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>id_seleccion</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_seleccion_rival</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>id_seleccion_rival</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_arbitro</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>id_arbitro</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_resultado</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>id_resultado</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_lote</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>id_lote</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>id_partido_nk</name>
+        <length>12</length>
+        <precision>-1</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>id_partido_nk</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_partido</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_partido</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>des_grupo</name>
+        <length>12</length>
+        <precision>-1</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>des_grupo</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_jornada</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_jornada</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_dia_torneo</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_dia_torneo</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>des_fuente_stats</name>
+        <length>12</length>
+        <precision>-1</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>des_fuente_stats</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_partidos</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_partidos</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_goles_favor</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_goles_favor</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_goles_contra</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_goles_contra</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_dif_gol</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_dif_gol</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_victorias</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_victorias</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_empates</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_empates</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_derrotas</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_derrotas</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_puntos_grupo</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_puntos_grupo</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_porterias_cero</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_porterias_cero</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_prorroga</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_prorroga</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_tanda_penaltis</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_tanda_penaltis</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_penaltis_tanda_favor</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_penaltis_tanda_favor</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_penaltis_tanda_contra</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_penaltis_tanda_contra</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_minutos_jugados</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_minutos_jugados</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_amarillas</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_amarillas</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_rojas_directas</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_rojas_directas</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_dobles_amarillas</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_dobles_amarillas</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_expulsiones</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_expulsiones</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_puntos_disciplina</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_puntos_disciplina</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_remates</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_remates</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_remates_puerta</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_remates_puerta</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>BigNumber</type>
+        <storagetype>normal</storagetype>
+        <name>pct_posesion</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>pct_posesion</comments>
+        <conversion_Mask>######0.0###################;-######0.0###################</conversion_Mask>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_faltas</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_faltas</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>BigNumber</type>
+        <storagetype>normal</storagetype>
+        <name>num_xg</name>
+        <length>-1</length>
+        <precision>-1</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_xg</comments>
+        <conversion_Mask>######0.0###################;-######0.0###################</conversion_Mask>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_ranking_fifa</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_ranking_fifa</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_ranking_fifa_rival</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_ranking_fifa_rival</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_dif_ranking</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_dif_ranking</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_victorias_sorpresa</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>in_f_equipo_partido</origin>
+        <comments>num_victorias_sorpresa</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+    </row-meta>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>512</xloc>
+      <yloc>112</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>out_f_partido</name>
+    <type>InsertUpdate</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>PG_Mundial</connection>
+    <commit>100</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>dw</schema>
+      <table>f_partido</table>
+      <key>
+        <name>id_partido_nk</name>
+        <field>id_partido_nk</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>id_partido_nk</name>
+        <rename>id_partido_nk</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>id_fecha</name>
+        <rename>id_fecha</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_hora</name>
+        <rename>id_hora</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_torneo</name>
+        <rename>id_torneo</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_fase</name>
+        <rename>id_fase</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_estadio</name>
+        <rename>id_estadio</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_seleccion_local</name>
+        <rename>id_seleccion_local</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_seleccion_visitante</name>
+        <rename>id_seleccion_visitante</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_arbitro</name>
+        <rename>id_arbitro</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_contexto</name>
+        <rename>id_contexto</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_lote</name>
+        <rename>id_lote</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_partido</name>
+        <rename>num_partido</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>des_grupo</name>
+        <rename>des_grupo</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_jornada</name>
+        <rename>num_jornada</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_dia_torneo</name>
+        <rename>num_dia_torneo</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_partidos</name>
+        <rename>num_partidos</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_asistencia</name>
+        <rename>num_asistencia</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_capacidad</name>
+        <rename>num_capacidad</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>pct_ocupacion</name>
+        <rename>pct_ocupacion</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_goles_local</name>
+        <rename>num_goles_local</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_goles_visitante</name>
+        <rename>num_goles_visitante</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_goles_total</name>
+        <rename>num_goles_total</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_dif_gol_abs</name>
+        <rename>num_dif_gol_abs</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_prorroga</name>
+        <rename>num_prorroga</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_tanda_penaltis</name>
+        <rename>num_tanda_penaltis</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_duracion_nominal</name>
+        <rename>num_duracion_nominal</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_amarillas</name>
+        <rename>num_amarillas</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_rojas</name>
+        <rename>num_rojas</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_ranking_local</name>
+        <rename>num_ranking_local</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_ranking_visitante</name>
+        <rename>num_ranking_visitante</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_dif_ranking_abs</name>
+        <rename>num_dif_ranking_abs</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_partidos_desiguales</name>
+        <rename>num_partidos_desiguales</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_sorpresas</name>
+        <rename>num_sorpresas</rename>
+        <update>Y</update>
+      </value>
+    </lookup>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>288</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>out_f_equipo_partido</name>
+    <type>InsertUpdate</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>PG_Mundial</connection>
+    <commit>100</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>dw</schema>
+      <table>f_equipo_partido</table>
+      <key>
+        <name>id_partido_nk</name>
+        <field>id_partido_nk</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>id_seleccion</name>
+        <field>id_seleccion</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>id_fecha</name>
+        <rename>id_fecha</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_hora</name>
+        <rename>id_hora</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_torneo</name>
+        <rename>id_torneo</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_fase</name>
+        <rename>id_fase</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_estadio</name>
+        <rename>id_estadio</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_seleccion</name>
+        <rename>id_seleccion</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>id_seleccion_rival</name>
+        <rename>id_seleccion_rival</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_arbitro</name>
+        <rename>id_arbitro</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_resultado</name>
+        <rename>id_resultado</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_lote</name>
+        <rename>id_lote</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_partido_nk</name>
+        <rename>id_partido_nk</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>num_partido</name>
+        <rename>num_partido</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>des_grupo</name>
+        <rename>des_grupo</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_jornada</name>
+        <rename>num_jornada</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_dia_torneo</name>
+        <rename>num_dia_torneo</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>des_fuente_stats</name>
+        <rename>des_fuente_stats</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_partidos</name>
+        <rename>num_partidos</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_goles_favor</name>
+        <rename>num_goles_favor</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_goles_contra</name>
+        <rename>num_goles_contra</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_dif_gol</name>
+        <rename>num_dif_gol</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_victorias</name>
+        <rename>num_victorias</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_empates</name>
+        <rename>num_empates</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_derrotas</name>
+        <rename>num_derrotas</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_puntos_grupo</name>
+        <rename>num_puntos_grupo</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_porterias_cero</name>
+        <rename>num_porterias_cero</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_prorroga</name>
+        <rename>num_prorroga</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_tanda_penaltis</name>
+        <rename>num_tanda_penaltis</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_penaltis_tanda_favor</name>
+        <rename>num_penaltis_tanda_favor</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_penaltis_tanda_contra</name>
+        <rename>num_penaltis_tanda_contra</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_minutos_jugados</name>
+        <rename>num_minutos_jugados</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_amarillas</name>
+        <rename>num_amarillas</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_rojas_directas</name>
+        <rename>num_rojas_directas</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_dobles_amarillas</name>
+        <rename>num_dobles_amarillas</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_expulsiones</name>
+        <rename>num_expulsiones</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_puntos_disciplina</name>
+        <rename>num_puntos_disciplina</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_remates</name>
+        <rename>num_remates</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_remates_puerta</name>
+        <rename>num_remates_puerta</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>pct_posesion</name>
+        <rename>pct_posesion</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_faltas</name>
+        <rename>num_faltas</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_xg</name>
+        <rename>num_xg</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_ranking_fifa</name>
+        <rename>num_ranking_fifa</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_ranking_fifa_rival</name>
+        <rename>num_ranking_fifa_rival</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_dif_ranking</name>
+        <rename>num_dif_ranking</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_victorias_sorpresa</name>
+        <rename>num_victorias_sorpresa</rename>
+        <update>Y</update>
+      </value>
+    </lookup>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>640</xloc>
+      <yloc>304</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>wait_f_partido</name>
+    <type>BlockUntilStepsFinish</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <steps>
+      <step>
+        <name>out_f_partido</name>
+        <CopyNr>0</CopyNr>
+      </step>
+    </steps>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>576</xloc>
+      <yloc>208</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Entrada Tabla</name>
+    <type>TableInput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>PG_Mundial</connection>
+    <sql>WITH ranking_previo AS (
+  SELECT DISTINCT ON (t.id_torneo, s.id_seleccion_nk)
+    t.id_torneo,
+    s.id_seleccion_nk,
+    r.num_puesto::smallint AS num_puesto,
+    r.num_puntos::numeric(8,2) AS num_puntos
+  FROM dw.d_torneo t
+  CROSS JOIN (SELECT DISTINCT id_seleccion_nk FROM dw.d_seleccion WHERE es_version_actual) s
+  JOIN stg.ranking_fifa r
+    ON UPPER(TRIM(r.cod_pais)) = UPPER(TRIM(s.id_seleccion_nk))
+   AND r.fecha_ranking &lt;= t.fecha_inicio
+  ORDER BY t.id_torneo, s.id_seleccion_nk, r.fecha_ranking DESC
+),
+fase_ord AS (
+  SELECT
+    id_fase,
+    id_fase_nk,
+    CASE id_fase_nk
+      WHEN 'GRP' THEN 1
+      WHEN 'R32' THEN 2
+      WHEN 'R16' THEN 3
+      WHEN 'QF'  THEN 4
+      WHEN 'SF'  THEN 5
+      WHEN '3P'  THEN 6
+      WHEN 'F'   THEN 7
+      ELSE 1
+    END AS orden_fase
+  FROM dw.d_fase
+),
+agg AS (
+  SELECT
+    ep.id_torneo,
+    ep.id_seleccion,
+    MAX(fo.orden_fase) AS max_orden_fase,
+    MAX(ep.des_grupo)::varchar(12) AS des_grupo,
+    MAX(CASE WHEN fo.id_fase_nk = 'F'  AND ep.num_victorias = 1 THEN 1 ELSE 0 END) AS es_campeon,
+    MAX(CASE WHEN fo.id_fase_nk = 'F'  AND ep.num_derrotas  = 1 THEN 1 ELSE 0 END) AS es_subcampeon,
+    MAX(CASE WHEN fo.id_fase_nk = '3P' AND ep.num_victorias = 1 THEN 1 ELSE 0 END) AS es_tercero,
+    MAX(CASE WHEN fo.id_fase_nk = '3P' AND ep.num_derrotas  = 1 THEN 1 ELSE 0 END) AS es_cuarto,
+    COUNT(*)::smallint AS num_partidos,
+    SUM(ep.num_victorias)::smallint AS num_victorias,
+    SUM(ep.num_empates)::smallint AS num_empates,
+    SUM(ep.num_derrotas)::smallint AS num_derrotas,
+    SUM(ep.num_goles_favor)::smallint AS num_goles_favor,
+    SUM(ep.num_goles_contra)::smallint AS num_goles_contra,
+    COALESCE(SUM(ep.num_puntos_grupo), 0)::smallint AS num_puntos_grupo
+  FROM dw.f_equipo_partido ep
+  JOIN fase_ord fo ON fo.id_fase = ep.id_fase
+  GROUP BY ep.id_torneo, ep.id_seleccion
+),
+fase_alc AS (
+  SELECT DISTINCT ON (orden_fase)
+    orden_fase,
+    id_fase
+  FROM fase_ord
+  ORDER BY orden_fase, id_fase
+)
+SELECT
+  a.id_torneo,
+  a.id_seleccion,
+  fal.id_fase AS id_fase_alcanzada,
+  1 AS id_lote,
+  a.des_grupo,
+  rp.num_puesto AS num_ranking_fifa_previo,
+  rp.num_puntos AS num_puntos_fifa_previos,
+  a.num_partidos,
+  a.num_victorias,
+  a.num_empates,
+  a.num_derrotas,
+  a.num_goles_favor,
+  a.num_goles_contra,
+  a.num_puntos_grupo,
+  CASE WHEN a.max_orden_fase >= 2 THEN 1::smallint ELSE 0::smallint END AS num_pasa_fase_grupos,
+  CASE WHEN (t.anyo = 2026 AND a.max_orden_fase = 2) OR (t.anyo &lt; 2026 AND a.max_orden_fase = 3) THEN 1::smallint ELSE 0::smallint END AS num_eliminada_primera_ko,
+  CASE WHEN (
+    (t.anyo = 2010 AND s.id_seleccion_nk = 'RSA') OR
+    (t.anyo = 2014 AND s.id_seleccion_nk = 'BRA') OR
+    (t.anyo = 2018 AND s.id_seleccion_nk = 'RUS') OR
+    (t.anyo = 2022 AND s.id_seleccion_nk = 'QAT') OR
+    (t.anyo = 2026 AND s.id_seleccion_nk IN ('CAN','MEX','USA'))
+  ) THEN 1::smallint ELSE 0::smallint END AS num_es_anfitrion,
+  CASE
+    WHEN a.es_campeon = 1 THEN 1::smallint
+    WHEN a.es_subcampeon = 1 THEN 2::smallint
+    WHEN a.es_tercero = 1 THEN 3::smallint
+    WHEN a.es_cuarto = 1 THEN 4::smallint
+    ELSE NULL::smallint
+  END AS num_posicion_final
+FROM agg a
+JOIN fase_alc fal ON fal.orden_fase = a.max_orden_fase
+JOIN dw.d_torneo t ON t.id_torneo = a.id_torneo
+JOIN dw.d_seleccion s ON s.id_seleccion = a.id_seleccion
+LEFT JOIN ranking_previo rp ON rp.id_torneo = a.id_torneo AND rp.id_seleccion_nk = s.id_seleccion_nk
+ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.num_puntos_grupo DESC;</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <cached_row_meta_active>N</cached_row_meta_active>
+    <row-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_torneo</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>id_torneo</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_seleccion</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>id_seleccion</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_fase_alcanzada</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>id_fase_alcanzada</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>id_lote</name>
+        <length>9</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>id_lote</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>String</type>
+        <storagetype>normal</storagetype>
+        <name>des_grupo</name>
+        <length>12</length>
+        <precision>-1</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>des_grupo</comments>
+        <conversion_Mask/>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_ranking_fifa_previo</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>num_ranking_fifa_previo</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Number</type>
+        <storagetype>normal</storagetype>
+        <name>num_puntos_fifa_previos</name>
+        <length>8</length>
+        <precision>2</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>num_puntos_fifa_previos</comments>
+        <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_partidos</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>num_partidos</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_victorias</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>num_victorias</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_empates</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>num_empates</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_derrotas</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>num_derrotas</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_goles_favor</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>num_goles_favor</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_goles_contra</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>num_goles_contra</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_puntos_grupo</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>num_puntos_grupo</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_pasa_fase_grupos</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>num_pasa_fase_grupos</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_eliminada_primera_ko</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>num_eliminada_primera_ko</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_es_anfitrion</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>num_es_anfitrion</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+      <value-meta>
+        <type>Integer</type>
+        <storagetype>normal</storagetype>
+        <name>num_posicion_final</name>
+        <length>4</length>
+        <precision>0</precision>
+        <origin>Entrada Tabla</origin>
+        <comments>num_posicion_final</comments>
+        <conversion_Mask>####0;-####0</conversion_Mask>
+        <decimal_symbol>,</decimal_symbol>
+        <grouping_symbol>.</grouping_symbol>
+        <currency_symbol/>
+        <trim_type>none</trim_type>
+        <case_insensitive>N</case_insensitive>
+        <collator_disabled>Y</collator_disabled>
+        <collator_strength>0</collator_strength>
+        <sort_descending>N</sort_descending>
+        <output_padding>N</output_padding>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale>es_ES</date_format_locale>
+        <date_format_timezone>Europe/Madrid</date_format_timezone>
+        <lenient_string_to_number>N</lenient_string_to_number>
+      </value-meta>
+    </row-meta>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>784</xloc>
+      <yloc>112</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>wait_f_equipo_partido 2</name>
+    <type>BlockUntilStepsFinish</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <steps>
+      <step>
+        <name>out_f_equipo_partido</name>
+        <CopyNr>0</CopyNr>
+      </step>
+    </steps>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>816</xloc>
+      <yloc>192</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>out_f_participacion</name>
+    <type>InsertUpdate</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>PG_Mundial</connection>
+    <commit>100</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>dw</schema>
+      <table>f_participacion</table>
+      <key>
+        <name>id_torneo</name>
+        <field>id_torneo</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <key>
+        <name>id_seleccion</name>
+        <field>id_seleccion</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>id_torneo</name>
+        <rename>id_torneo</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>id_seleccion</name>
+        <rename>id_seleccion</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>id_fase_alcanzada</name>
+        <rename>id_fase_alcanzada</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>id_lote</name>
+        <rename>id_lote</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>des_grupo</name>
+        <rename>des_grupo</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_ranking_fifa_previo</name>
+        <rename>num_ranking_fifa_previo</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_puntos_fifa_previos</name>
+        <rename>num_puntos_fifa_previos</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_partidos</name>
+        <rename>num_partidos</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_victorias</name>
+        <rename>num_victorias</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_empates</name>
+        <rename>num_empates</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_derrotas</name>
+        <rename>num_derrotas</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_goles_favor</name>
+        <rename>num_goles_favor</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_goles_contra</name>
+        <rename>num_goles_contra</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_puntos_grupo</name>
+        <rename>num_puntos_grupo</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_pasa_fase_grupos</name>
+        <rename>num_pasa_fase_grupos</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_eliminada_primera_ko</name>
+        <rename>num_eliminada_primera_ko</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_es_anfitrion</name>
+        <rename>num_es_anfitrion</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>num_posicion_final</name>
+        <rename>num_posicion_final</rename>
+        <update>Y</update>
+      </value>
+    </lookup>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>848</xloc>
+      <yloc>304</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step_error_handling>
+  </step_error_handling>
+  <slave-step-copy-partition-distribution>
+  </slave-step-copy-partition-distribution>
+  <slave_transformation>N</slave_transformation>
+  <attributes/>
+</transformation>
