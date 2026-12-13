@@ -18,7 +18,7 @@ if not defined PAN_BIN (
     exit /b 1
 )
 
-echo === Iniciando carga STAGING con %PAN_BIN% ===
+echo === Iniciando carga completa ETL con %PAN_BIN% ===
 
 for %%K in (
     t_stg_referencias.ktr
@@ -26,6 +26,9 @@ for %%K in (
     t_stg_csv_extra.ktr
     t_stg_openfootball.ktr
     t_stg_statsbomb.ktr
+    t_meta_xref_entidades.ktr
+    t_meta_xref_personas.ktr
+    t_dw_dimensiones.ktr
 ) do (
     echo --^> Ejecutando %%K ...
     call "%PAN_BIN%" /file:"%SCRIPT_DIR%%%K" /level:Basic > "%LOG_DIR%\%%~nK.log" 2>&1
@@ -36,5 +39,5 @@ for %%K in (
     echo     [OK] %%K finalizado
 )
 
-echo === Todas las transformaciones STAGING finalizaron correctamente ===
+echo === Todas las transformaciones finalizaron correctamente ===
 pause
