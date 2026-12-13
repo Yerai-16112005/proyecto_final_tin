@@ -43,8 +43,8 @@ TRANSFORMACIONES=(
   # Fase 3: Dimensiones Data Warehouse
   "t_dw_dimensiones.ktr"
   # Fase 4: Tablas de Hechos Data Warehouse
-  "t_dw_hechos_partidos.ktr"
-  "t_dw_hechos_partidos.ktr"
+  "t_dw_hechos_partido.ktr"
+  "t_dw_hechos_partido.ktr"
   "t_dw_hechos_eventos.ktr"
 )
 

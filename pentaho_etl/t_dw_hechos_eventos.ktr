@@ -533,15 +533,34 @@
     FROM stg.fjelstul_goals g
     WHERE g.tournament_id IN ('WC-2010', 'WC-2014', 'WC-2018', 'WC-2022')
   ),
+  partidos_2026 AS (
+    SELECT
+      p._clave_partido,
+      fp.id_partido_nk,
+      p.fecha::date AS fecha,
+      xl.id_seleccion_nk AS cod_local,
+      xv.id_seleccion_nk AS cod_visitante
+    FROM stg.of_partido p
+    JOIN dw.d_fecha df ON df.fecha = p.fecha::date
+    LEFT JOIN meta.xref_seleccion xl ON xl.cod_fuente = 'OPENFOOTBALL' AND xl.des_clave_origen = TRIM(p.des_equipo1)
+    LEFT JOIN meta.xref_seleccion xv ON xv.cod_fuente = 'OPENFOOTBALL' AND xv.des_clave_origen = TRIM(p.des_equipo2)
+    JOIN dw.d_seleccion dsl ON dsl.id_seleccion_nk = xl.id_seleccion_nk AND p.fecha::date BETWEEN dsl.fecha_inicio_validez AND dsl.fecha_fin_validez
+    JOIN dw.d_seleccion dsv ON dsv.id_seleccion_nk = xv.id_seleccion_nk AND p.fecha::date BETWEEN dsv.fecha_inicio_validez AND dsv.fecha_fin_validez
+    JOIN dw.f_partido fp
+      ON fp.id_fecha = df.id_fecha
+     AND fp.id_seleccion_local = dsl.id_seleccion
+     AND fp.id_seleccion_visitante = dsv.id_seleccion
+    WHERE p.anyo = 2026
+  ),
   goles_of AS (
     SELECT
-      (xp.id_partido_nk || '-G' || LPAD(g.num_orden::text, 2, '0'))::varchar(40) AS id_gol_nk,
-      xp.id_partido_nk,
-      p.fecha::date AS fecha,
-      CASE WHEN g.num_lado = 1 THEN xl.id_seleccion_nk ELSE xv.id_seleccion_nk END AS cod_equipo_gol,
+      (p26.id_partido_nk || '-G' || LPAD(g.num_orden::text, 2, '0'))::varchar(40) AS id_gol_nk,
+      p26.id_partido_nk,
+      p26.fecha,
+      CASE WHEN g.num_lado = 1 THEN p26.cod_local ELSE p26.cod_visitante END AS cod_equipo_gol,
       CASE
-        WHEN COALESCE(g.es_autogol, FALSE) THEN (CASE WHEN g.num_lado = 1 THEN xv.id_seleccion_nk ELSE xl.id_seleccion_nk END)
-        ELSE (CASE WHEN g.num_lado = 1 THEN xl.id_seleccion_nk ELSE xv.id_seleccion_nk END)
+        WHEN COALESCE(g.es_autogol, FALSE) THEN (CASE WHEN g.num_lado = 1 THEN p26.cod_visitante ELSE p26.cod_local END)
+        ELSE (CASE WHEN g.num_lado = 1 THEN p26.cod_local ELSE p26.cod_visitante END)
       END AS cod_equipo_jugador,
       COALESCE(xj.id_jugador_nk, 'UNK') AS id_jugador_nk,
       NULLIF(SPLIT_PART(REGEXP_REPLACE(g.des_minuto, '[^0-9+]', '', 'g'), '+', 1), '')::smallint AS min_reg,
@@ -550,12 +569,8 @@
       COALESCE(g.es_autogol, FALSE) AS es_autogol,
       g.num_orden::int AS orden_raw
     FROM stg.of_gol g
-    JOIN stg.of_partido p ON p._clave_partido = g._clave_partido
-    JOIN meta.xref_partido xp ON xp.cod_fuente = 'OPENFOOTBALL' AND xp.des_clave_origen = g._clave_partido
-    LEFT JOIN meta.xref_seleccion xl ON xl.cod_fuente = 'OPENFOOTBALL' AND xl.des_clave_origen = TRIM(p.des_equipo1)
-    LEFT JOIN meta.xref_seleccion xv ON xv.cod_fuente = 'OPENFOOTBALL' AND xv.des_clave_origen = TRIM(p.des_equipo2)
+    JOIN partidos_2026 p26 ON p26._clave_partido = g._clave_partido
     LEFT JOIN meta.xref_jugador xj ON xj.cod_fuente = 'OPENFOOTBALL' AND xj.des_clave_origen = TRIM(g.des_jugador)
-    WHERE p.anyo = 2026
   ),
   todos_goles AS (
     SELECT * FROM goles_fj
@@ -1273,12 +1288,31 @@
     FROM stg.fjelstul_bookings b
     WHERE b.tournament_id IN ('WC-2010', 'WC-2014', 'WC-2018', 'WC-2022')
   ),
+  partidos_2026 AS (
+    SELECT
+      p._clave_partido,
+      fp.id_partido_nk,
+      p.fecha::date AS fecha,
+      xl.id_seleccion_nk AS cod_local,
+      xv.id_seleccion_nk AS cod_visitante
+    FROM stg.of_partido p
+    JOIN dw.d_fecha df ON df.fecha = p.fecha::date
+    LEFT JOIN meta.xref_seleccion xl ON xl.cod_fuente = 'OPENFOOTBALL' AND xl.des_clave_origen = TRIM(p.des_equipo1)
+    LEFT JOIN meta.xref_seleccion xv ON xv.cod_fuente = 'OPENFOOTBALL' AND xv.des_clave_origen = TRIM(p.des_equipo2)
+    JOIN dw.d_seleccion dsl ON dsl.id_seleccion_nk = xl.id_seleccion_nk AND p.fecha::date BETWEEN dsl.fecha_inicio_validez AND dsl.fecha_fin_validez
+    JOIN dw.d_seleccion dsv ON dsv.id_seleccion_nk = xv.id_seleccion_nk AND p.fecha::date BETWEEN dsv.fecha_inicio_validez AND dsv.fecha_fin_validez
+    JOIN dw.f_partido fp
+      ON fp.id_fecha = df.id_fecha
+     AND fp.id_seleccion_local = dsl.id_seleccion
+     AND fp.id_seleccion_visitante = dsv.id_seleccion
+    WHERE p.anyo = 2026
+  ),
   tarjetas_of AS (
     SELECT
-      (xp.id_partido_nk || '-T' || LPAD(t.num_orden::text, 2, '0'))::varchar(40) AS id_tarjeta_nk,
-      xp.id_partido_nk,
-      p.fecha::date AS fecha,
-      CASE WHEN t.num_lado = 1 THEN xl.id_seleccion_nk ELSE xv.id_seleccion_nk END AS cod_equipo,
+      (p26.id_partido_nk || '-T' || LPAD(t.num_orden::text, 2, '0'))::varchar(40) AS id_tarjeta_nk,
+      p26.id_partido_nk,
+      p26.fecha,
+      CASE WHEN t.num_lado = 1 THEN p26.cod_local ELSE p26.cod_visitante END AS cod_equipo,
       COALESCE(xj.id_jugador_nk, 'UNK') AS id_jugador_nk,
       NULLIF(SPLIT_PART(REGEXP_REPLACE(t.des_minuto, '[^0-9+]', '', 'g'), '+', 1), '')::smallint AS min_reg,
       COALESCE(NULLIF(SPLIT_PART(REGEXP_REPLACE(t.des_minuto, '[^0-9+]', '', 'g'), '+', 2), '')::smallint, 0)::smallint AS min_any,
@@ -1288,12 +1322,8 @@
         ELSE 'AMARILLA'
       END AS id_tipo_tarjeta_nk
     FROM stg.of_tarjeta t
-    JOIN stg.of_partido p ON p._clave_partido = t._clave_partido
-    JOIN meta.xref_partido xp ON xp.cod_fuente = 'OPENFOOTBALL' AND xp.des_clave_origen = t._clave_partido
-    LEFT JOIN meta.xref_seleccion xl ON xl.cod_fuente = 'OPENFOOTBALL' AND xl.des_clave_origen = TRIM(p.des_equipo1)
-    LEFT JOIN meta.xref_seleccion xv ON xv.cod_fuente = 'OPENFOOTBALL' AND xv.des_clave_origen = TRIM(p.des_equipo2)
+    JOIN partidos_2026 p26 ON p26._clave_partido = t._clave_partido
     LEFT JOIN meta.xref_jugador xj ON xj.cod_fuente = 'OPENFOOTBALL' AND xj.des_clave_origen = TRIM(t.des_jugador)
-    WHERE p.anyo = 2026
   ),
   todas_tarjetas AS (
     SELECT * FROM tarjetas_fj
@@ -1947,22 +1977,37 @@
     FROM stg.fjelstul_penalty_kicks pk
     WHERE pk.tournament_id IN ('WC-2010', 'WC-2014', 'WC-2018', 'WC-2022')
   ),
+  partidos_2026 AS (
+    SELECT
+      p._clave_partido,
+      fp.id_partido_nk,
+      p.fecha::date AS fecha,
+      xl.id_seleccion_nk AS cod_local,
+      xv.id_seleccion_nk AS cod_visitante
+    FROM stg.of_partido p
+    JOIN dw.d_fecha df ON df.fecha = p.fecha::date
+    LEFT JOIN meta.xref_seleccion xl ON xl.cod_fuente = 'OPENFOOTBALL' AND xl.des_clave_origen = TRIM(p.des_equipo1)
+    LEFT JOIN meta.xref_seleccion xv ON xv.cod_fuente = 'OPENFOOTBALL' AND xv.des_clave_origen = TRIM(p.des_equipo2)
+    JOIN dw.d_seleccion dsl ON dsl.id_seleccion_nk = xl.id_seleccion_nk AND p.fecha::date BETWEEN dsl.fecha_inicio_validez AND dsl.fecha_fin_validez
+    JOIN dw.d_seleccion dsv ON dsv.id_seleccion_nk = xv.id_seleccion_nk AND p.fecha::date BETWEEN dsv.fecha_inicio_validez AND dsv.fecha_fin_validez
+    JOIN dw.f_partido fp
+      ON fp.id_fecha = df.id_fecha
+     AND fp.id_seleccion_local = dsl.id_seleccion
+     AND fp.id_seleccion_visitante = dsv.id_seleccion
+    WHERE p.anyo = 2026
+  ),
   pen_of AS (
     SELECT
-      (xp.id_partido_nk || '-P' || LPAD(op.num_orden::text, 2, '0'))::varchar(40) AS id_penalti_nk,
-      xp.id_partido_nk,
-      p.fecha::date AS fecha,
-      CASE WHEN (op.num_orden % 2) = 1 THEN xl.id_seleccion_nk ELSE xv.id_seleccion_nk END AS cod_equipo,
+      (p26.id_partido_nk || '-P' || LPAD(op.num_orden::text, 2, '0'))::varchar(40) AS id_penalti_nk,
+      p26.id_partido_nk,
+      p26.fecha,
+      CASE WHEN (op.num_orden % 2) = 1 THEN p26.cod_local ELSE p26.cod_visitante END AS cod_equipo,
       COALESCE(xj.id_jugador_nk, 'UNK') AS id_jugador_nk,
       op.num_orden::smallint AS num_orden_lanzamiento,
       (NOT COALESCE(op.es_fallado, FALSE)) AS es_convertido
     FROM stg.of_penalti op
-    JOIN stg.of_partido p ON p._clave_partido = op._clave_partido
-    JOIN meta.xref_partido xp ON xp.cod_fuente = 'OPENFOOTBALL' AND xp.des_clave_origen = op._clave_partido
-    LEFT JOIN meta.xref_seleccion xl ON xl.cod_fuente = 'OPENFOOTBALL' AND xl.des_clave_origen = TRIM(p.des_equipo1)
-    LEFT JOIN meta.xref_seleccion xv ON xv.cod_fuente = 'OPENFOOTBALL' AND xv.des_clave_origen = TRIM(p.des_equipo2)
+    JOIN partidos_2026 p26 ON p26._clave_partido = op._clave_partido
     LEFT JOIN meta.xref_jugador xj ON xj.cod_fuente = 'OPENFOOTBALL' AND xj.des_clave_origen = TRIM(op.des_jugador)
-    WHERE p.anyo = 2026
   ),
   todos_pen AS (
     SELECT * FROM pen_fj
