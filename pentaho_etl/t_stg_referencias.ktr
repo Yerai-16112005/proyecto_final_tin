@@ -530,7 +530,7 @@
     <accept_field/>
     <accept_stepname/>
     <file>
-      <name>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\excel\ref_seleccion.xlsx</name>
+      <name>${Internal.Entry.Current.Directory}/../datos_origen/excel/ref_seleccion.xlsx</name>
       <filemask/>
       <exclude_filemask/>
       <file_required>N</file_required>
@@ -777,7 +777,7 @@
     <accept_field/>
     <accept_stepname/>
     <file>
-      <name>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\excel\ref_estadio_torneo.xlsx</name>
+      <name>${Internal.Entry.Current.Directory}/../datos_origen/excel/ref_estadio_torneo.xlsx</name>
       <filemask/>
       <exclude_filemask/>
       <file_required>N</file_required>
@@ -1072,7 +1072,7 @@
     <accept_field/>
     <accept_stepname/>
     <file>
-      <name>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\excel\ref_asistencia_historica.xlsx</name>
+      <name>${Internal.Entry.Current.Directory}/../datos_origen/excel/ref_asistencia_historica.xlsx</name>
       <filemask/>
       <exclude_filemask/>
       <file_required>N</file_required>

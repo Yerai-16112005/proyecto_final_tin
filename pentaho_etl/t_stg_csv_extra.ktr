@@ -569,7 +569,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\ranking_fifa\fifa_mens_rank.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/ranking_fifa/fifa_mens_rank.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -805,7 +805,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\Alamy\attempts_at_goal.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/Alamy/attempts_at_goal.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -1111,7 +1111,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\Alamy\matches.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/Alamy/matches.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -1456,7 +1456,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\Alamy\team_key_stats.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/Alamy/team_key_stats.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>

@@ -659,7 +659,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\tournaments.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/tournaments.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -1057,7 +1057,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\confederations.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/confederations.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -1260,7 +1260,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\teams.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/teams.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -1598,7 +1598,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\stadiums.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/stadiums.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -1846,7 +1846,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\matches.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/matches.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -2529,7 +2529,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\team_appearances.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/team_appearances.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -3197,7 +3197,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\goals.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/goals.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -3730,7 +3730,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\bookings.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/bookings.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -4248,7 +4248,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\penalty_kicks.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/penalty_kicks.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -4661,7 +4661,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\group_standings.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/group_standings.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -5074,7 +5074,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\qualified_teams.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/qualified_teams.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -5322,7 +5322,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\host_countries.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/host_countries.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -5555,7 +5555,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\squads.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/squads.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -5863,7 +5863,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\players.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/players.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -6186,7 +6186,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\referees.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/referees.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
@@ -6464,7 +6464,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <filename>C:\Users\josea\Tin_bd\proyecto_final_tin\datos_origen\jfjelstul\referee_appearances.csv</filename>
+    <filename>${Internal.Entry.Current.Directory}/../datos_origen/jfjelstul/referee_appearances.csv</filename>
     <filename_field/>
     <rownum_field/>
     <include_filename>N</include_filename>
