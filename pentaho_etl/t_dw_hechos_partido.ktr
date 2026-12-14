@@ -1,22 +1,22 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <transformation>
   <info>
     <name>t_dw_hechos_partido</name>
-    <description/>
-    <extended_description/>
-    <trans_version/>
+    <description />
+    <extended_description />
+    <trans_version />
     <trans_type>Normal</trans_type>
     <directory>/</directory>
     <parameters>
     </parameters>
     <log>
       <trans-log-table>
-        <connection/>
-        <schema/>
-        <table/>
-        <size_limit_lines/>
-        <interval/>
-        <timeout_days/>
+        <connection />
+        <schema />
+        <table />
+        <size_limit_lines />
+        <interval />
+        <timeout_days />
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -41,37 +41,37 @@
           <id>LINES_READ</id>
           <enabled>Y</enabled>
           <name>LINES_READ</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>LINES_WRITTEN</id>
           <enabled>Y</enabled>
           <name>LINES_WRITTEN</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>LINES_UPDATED</id>
           <enabled>Y</enabled>
           <name>LINES_UPDATED</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>LINES_INPUT</id>
           <enabled>Y</enabled>
           <name>LINES_INPUT</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>LINES_OUTPUT</id>
           <enabled>Y</enabled>
           <name>LINES_OUTPUT</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>LINES_REJECTED</id>
           <enabled>Y</enabled>
           <name>LINES_REJECTED</name>
-          <subject/>
+          <subject />
         </field>
         <field>
           <id>ERRORS</id>
@@ -125,11 +125,11 @@
         </field>
       </trans-log-table>
       <perf-log-table>
-        <connection/>
-        <schema/>
-        <table/>
-        <interval/>
-        <timeout_days/>
+        <connection />
+        <schema />
+        <table />
+        <interval />
+        <timeout_days />
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -207,10 +207,10 @@
         </field>
       </perf-log-table>
       <channel-log-table>
-        <connection/>
-        <schema/>
-        <table/>
-        <timeout_days/>
+        <connection />
+        <schema />
+        <table />
+        <timeout_days />
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -273,10 +273,10 @@
         </field>
       </channel-log-table>
       <step-log-table>
-        <connection/>
-        <schema/>
-        <table/>
-        <timeout_days/>
+        <connection />
+        <schema />
+        <table />
+        <timeout_days />
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -349,10 +349,10 @@
         </field>
       </step-log-table>
       <metrics-log-table>
-        <connection/>
-        <schema/>
-        <table/>
-        <timeout_days/>
+        <connection />
+        <schema />
+        <table />
+        <timeout_days />
         <field>
           <id>ID_BATCH</id>
           <enabled>Y</enabled>
@@ -401,9 +401,9 @@
       </metrics-log-table>
     </log>
     <maxdate>
-      <connection/>
-      <table/>
-      <field/>
+      <connection />
+      <table />
+      <field />
       <offset>0.0</offset>
       <maxdiff>0.0</maxdiff>
     </maxdate>
@@ -414,7 +414,7 @@
     <feedback_shown>Y</feedback_shown>
     <feedback_size>50000</feedback_size>
     <using_thread_priorities>Y</using_thread_priorities>
-    <shared_objects_file/>
+    <shared_objects_file />
     <capture_step_performance>N</capture_step_performance>
     <step_performance_capturing_delay>1000</step_performance_capturing_delay>
     <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
@@ -444,9 +444,9 @@
     <port>5432</port>
     <username>bi_user</username>
     <password>Encrypted 2be98afc86ac59bbbbb18bd63c99dbdde</password>
-    <servername/>
-    <data_tablespace/>
-    <index_tablespace/>
+    <servername />
+    <data_tablespace />
+    <index_tablespace />
     <attributes>
       <attribute>
         <code>FORCE_IDENTIFIERS_TO_LOWERCASE</code>
@@ -506,13 +506,13 @@
   <step>
     <name>Entrada Tabla</name>
     <type>TableInput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <sql>WITH ranking_norm AS (
@@ -603,7 +603,7 @@ equipo_filas AS (
     pb.gf_local AS gf,
     pb.gf_vis AS gc,
     CASE
-      WHEN pb.gf_local > pb.gf_vis OR (pb.es_penaltis AND pb.pen_local > pb.pen_vis) THEN 1
+      WHEN pb.gf_local &gt; pb.gf_vis OR (pb.es_penaltis AND pb.pen_local &gt; pb.pen_vis) THEN 1
       ELSE 0
     END AS vic,
     CASE
@@ -629,7 +629,7 @@ equipo_filas AS (
     pb.gf_vis AS gf,
     pb.gf_local AS gc,
     CASE
-      WHEN pb.gf_vis > pb.gf_local OR (pb.es_penaltis AND pb.pen_vis > pb.pen_local) THEN 1
+      WHEN pb.gf_vis &gt; pb.gf_local OR (pb.es_penaltis AND pb.pen_vis &gt; pb.pen_local) THEN 1
       ELSE 0
     END AS vic,
     CASE
@@ -704,7 +704,7 @@ SELECT
   a.num_goles_favor,
   a.num_goles_contra,
   a.num_puntos_grupo,
-  CASE WHEN a.max_orden_fase >= 2 THEN 1::smallint ELSE 0::smallint END AS num_pasa_fase_grupos,
+  CASE WHEN a.max_orden_fase &gt;= 2 THEN 1::smallint ELSE 0::smallint END AS num_pasa_fase_grupos,
   CASE WHEN (a.anyo = 2026 AND a.max_orden_fase = 2) OR (a.anyo &lt; 2026 AND a.max_orden_fase = 3) THEN 1::smallint ELSE 0::smallint END AS num_eliminada_primera_ko,
   CASE WHEN (
     (a.anyo = 2010 AND s.id_seleccion_nk = 'RSA') OR
@@ -726,7 +726,7 @@ JOIN dw.d_seleccion s ON s.id_seleccion = a.id_seleccion
 LEFT JOIN ranking_previo rp ON rp.id_torneo = a.id_torneo AND rp.id_seleccion_nk = s.id_seleccion_nk
 ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.num_puntos_grupo DESC;</sql>
     <limit>0</limit>
-    <lookup/>
+    <lookup />
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
     <lazy_conversion_active>N</lazy_conversion_active>
@@ -743,7 +743,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -766,7 +766,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -789,7 +789,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -812,7 +812,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -832,10 +832,10 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <precision>-1</precision>
         <origin>Entrada Tabla</origin>
         <comments>des_grupo</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -858,7 +858,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -881,7 +881,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0.0#########;-####0.0#########</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -904,7 +904,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -927,7 +927,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -950,7 +950,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -973,7 +973,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -996,7 +996,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1019,7 +1019,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1042,7 +1042,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1065,7 +1065,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1088,7 +1088,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1111,7 +1111,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1134,7 +1134,7 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1147,8 +1147,8 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
     </row-meta>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -1164,13 +1164,13 @@ ORDER BY a.id_torneo, num_posicion_final NULLS LAST, a.max_orden_fase DESC, a.nu
   <step>
     <name>in_f_equipo_partido</name>
     <type>TableInput</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <sql>WITH ranking_norm AS (
@@ -1383,7 +1383,7 @@ filas_equipo AS (
     e.id_partido_nk, e.clave_of, e.num_partido, e.des_grupo, e.num_jornada, e.num_dia_torneo,
     'Local'::varchar(10) AS des_rol, e.es_anf_local AS es_anfitrion,
     e.gf_local AS num_goles_favor, e.gf_vis AS num_goles_contra,
-    CASE WHEN e.gf_local > e.gf_vis OR (e.es_penaltis AND e.pen_local > e.pen_vis) THEN 1::smallint ELSE 0::smallint END AS num_victorias,
+    CASE WHEN e.gf_local &gt; e.gf_vis OR (e.es_penaltis AND e.pen_local &gt; e.pen_vis) THEN 1::smallint ELSE 0::smallint END AS num_victorias,
     CASE WHEN e.gf_local = e.gf_vis AND NOT e.es_penaltis THEN 1::smallint ELSE 0::smallint END AS num_empates,
     CASE WHEN e.gf_local &lt; e.gf_vis OR (e.es_penaltis AND e.pen_local &lt; e.pen_vis) THEN 1::smallint ELSE 0::smallint END AS num_derrotas,
     e.es_prorroga, e.es_penaltis,
@@ -1401,7 +1401,7 @@ filas_equipo AS (
     e.id_partido_nk, e.clave_of, e.num_partido, e.des_grupo, e.num_jornada, e.num_dia_torneo,
     'Visitante'::varchar(10) AS des_rol, e.es_anf_vis AS es_anfitrion,
     e.gf_vis AS num_goles_favor, e.gf_local AS num_goles_contra,
-    CASE WHEN e.gf_vis > e.gf_local OR (e.es_penaltis AND e.pen_vis > e.pen_local) THEN 1::smallint ELSE 0::smallint END AS num_victorias,
+    CASE WHEN e.gf_vis &gt; e.gf_local OR (e.es_penaltis AND e.pen_vis &gt; e.pen_local) THEN 1::smallint ELSE 0::smallint END AS num_victorias,
     CASE WHEN e.gf_vis = e.gf_local AND NOT e.es_penaltis THEN 1::smallint ELSE 0::smallint END AS num_empates,
     CASE WHEN e.gf_vis &lt; e.gf_local OR (e.es_penaltis AND e.pen_vis &lt; e.pen_local) THEN 1::smallint ELSE 0::smallint END AS num_derrotas,
     e.es_prorroga, e.es_penaltis,
@@ -1416,10 +1416,10 @@ disciplina AS (
     COALESCE(
       CASE WHEN fe.anyo &lt; 2026 THEN (
         SELECT COUNT(*) FROM stg.fjelstul_bookings b
-        WHERE b.match_id = fe.id_partido_nk AND b.team_code = fe.cod_equipo_nk AND b.yellow_card = '1'
+        WHERE b.match_id = fe.id_partido_nk AND b.team_code = fe.cod_equipo_nk AND (b.yellow_card = '1' OR b.second_yellow_card = '1')
       ) ELSE (
         SELECT COUNT(*) FROM stg.of_tarjeta t
-        WHERE t._clave_partido = fe.clave_of AND t.num_lado = fe.num_lado AND UPPER(TRIM(t.cod_tipo)) IN ('Y', 'YELLOW')
+        WHERE t._clave_partido = fe.clave_of AND t.num_lado = fe.num_lado AND UPPER(TRIM(t.cod_tipo)) IN ('Y', 'Y/R', 'YR', 'YELLOW', 'SECOND_YELLOW')
       ) END
     , 0)::smallint AS num_amarillas,
     COALESCE(
@@ -1481,7 +1481,7 @@ SELECT
   d.num_rojas_directas,
   d.num_dobles_amarillas,
   (d.num_rojas_directas + d.num_dobles_amarillas)::smallint AS num_expulsiones,
-  (d.num_amarillas + d.num_dobles_amarillas * 3 + d.num_rojas_directas * 4)::smallint AS num_puntos_disciplina,
+  (d.num_amarillas + d.num_dobles_amarillas * 2 + d.num_rojas_directas * 4)::smallint AS num_puntos_disciplina,
   COALESCE(fs.num_remates, sbs.num_remates) AS num_remates,
   COALESCE(fs.num_remates_puerta, sbs.num_remates_puerta) AS num_remates_puerta,
   COALESCE(fs.pct_posesion, sbs.pct_posesion) AS pct_posesion,
@@ -1490,13 +1490,13 @@ SELECT
   d.num_ranking_fifa,
   d.num_ranking_fifa_rival,
   CASE WHEN d.num_ranking_fifa IS NOT NULL AND d.num_ranking_fifa_rival IS NOT NULL THEN (d.num_ranking_fifa - d.num_ranking_fifa_rival)::smallint ELSE NULL END AS num_dif_ranking,
-  CASE WHEN d.num_victorias = 1 AND d.num_ranking_fifa IS NOT NULL AND d.num_ranking_fifa_rival IS NOT NULL AND (d.num_ranking_fifa - d.num_ranking_fifa_rival) >= 15 THEN 1::smallint ELSE 0::smallint END AS num_victorias_sorpresa
+  CASE WHEN d.num_victorias = 1 AND d.num_ranking_fifa IS NOT NULL AND d.num_ranking_fifa_rival IS NOT NULL AND (d.num_ranking_fifa - d.num_ranking_fifa_rival) &gt;= 15 THEN 1::smallint ELSE 0::smallint END AS num_victorias_sorpresa
 FROM disciplina d
 LEFT JOIN fifa26_stats fs
   ON d.anyo = 2026
  AND fs.cod_equipo_iso = d.cod_equipo_nk
  AND fs.cod_rival_iso = d.cod_rival_nk
- AND ((d.id_fase_nk = 'GRP' AND fs.num_partido_fifa &lt;= 72) OR (d.id_fase_nk &lt;&gt; 'GRP' AND fs.num_partido_fifa > 72))
+ AND ((d.id_fase_nk = 'GRP' AND fs.num_partido_fifa &lt;= 72) OR (d.id_fase_nk &lt;&gt; 'GRP' AND fs.num_partido_fifa &gt; 72))
 LEFT JOIN sb_stats sbs
   ON d.anyo IN (2018, 2022)
  AND sbs.fecha = d.fecha
@@ -1505,12 +1505,12 @@ JOIN dw.d_resultado dr
   ON dr.des_resultado = CASE WHEN d.num_victorias = 1 THEN 'Victoria' WHEN d.num_empates = 1 THEN 'Empate' ELSE 'Derrota' END
  AND dr.des_decidido_en = CASE WHEN d.es_penaltis THEN 'Penaltis' WHEN d.es_prorroga THEN 'Prórroga' ELSE 'Tiempo reglamentario' END
  AND dr.es_porteria_cero = (d.num_goles_contra = 0)
- AND dr.es_goleada = (ABS(d.num_goles_favor - d.num_goles_contra) >= 3)
+ AND dr.es_goleada = (ABS(d.num_goles_favor - d.num_goles_contra) &gt;= 3)
  AND dr.des_rol = d.des_rol
  AND dr.es_anfitrion = d.es_anfitrion
 ORDER BY d.id_partido_nk, d.des_rol;</sql>
     <limit>0</limit>
-    <lookup/>
+    <lookup />
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
     <lazy_conversion_active>N</lazy_conversion_active>
@@ -1527,7 +1527,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1550,7 +1550,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1573,7 +1573,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1596,7 +1596,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1619,7 +1619,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1642,7 +1642,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1665,7 +1665,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1688,7 +1688,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1711,7 +1711,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1734,7 +1734,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1754,10 +1754,10 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <precision>-1</precision>
         <origin>in_f_equipo_partido</origin>
         <comments>id_partido_nk</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1780,7 +1780,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1800,10 +1800,10 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <precision>-1</precision>
         <origin>in_f_equipo_partido</origin>
         <comments>des_grupo</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1826,7 +1826,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1849,7 +1849,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1869,10 +1869,10 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <precision>-1</precision>
         <origin>in_f_equipo_partido</origin>
         <comments>des_fuente_stats</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1895,7 +1895,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1918,7 +1918,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1941,7 +1941,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1964,7 +1964,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -1987,7 +1987,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2010,7 +2010,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2033,7 +2033,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2056,7 +2056,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2079,7 +2079,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2102,7 +2102,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2125,7 +2125,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2148,7 +2148,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2171,7 +2171,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2194,7 +2194,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2217,7 +2217,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2240,7 +2240,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2263,7 +2263,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2286,7 +2286,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2309,7 +2309,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2332,7 +2332,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2355,7 +2355,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2377,8 +2377,8 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <comments>pct_posesion</comments>
         <conversion_Mask>######0.0###################;-######0.0###################</conversion_Mask>
         <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol/>
-        <currency_symbol/>
+        <grouping_symbol />
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2401,7 +2401,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2423,8 +2423,8 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <comments>num_xg</comments>
         <conversion_Mask>######0.0###################;-######0.0###################</conversion_Mask>
         <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol/>
-        <currency_symbol/>
+        <grouping_symbol />
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2447,7 +2447,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2470,7 +2470,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2493,7 +2493,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2516,7 +2516,7 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2529,8 +2529,8 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
     </row-meta>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -2546,13 +2546,13 @@ ORDER BY d.id_partido_nk, d.des_rol;</sql>
   <step>
     <name>in_f_partido</name>
     <type>TableInput</type>
-    <description/>
+    <description />
     <distribute>N</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <sql>WITH ranking_norm AS (
@@ -2717,7 +2717,7 @@ enriquecido AS (
     ) OR (rp.id_torneo_nk = 'WC-2026' AND (rp.cod_local_nk IN ('CAN','MEX','USA') OR rp.cod_visitante_nk IN ('CAN','MEX','USA'))) AS es_juega_anfitrion,
     (rp.cod_local_nk IN (SELECT id_seleccion_nk FROM top_teams) OR rp.cod_visitante_nk IN (SELECT id_seleccion_nk FROM top_teams)) AS es_hay_seleccion_top,
     (dsl.cod_confederacion IS NOT NULL AND dsl.cod_confederacion = dsv.cod_confederacion) AS es_misma_confederacion,
-    (ABS(rp.num_goles_local - rp.num_goles_visitante) >= 3) AS es_goleada,
+    (ABS(rp.num_goles_local - rp.num_goles_visitante) &gt;= 3) AS es_goleada,
     CASE
       WHEN rp.es_penaltis THEN 'Penaltis'
       WHEN rp.es_prorroga THEN 'Prórroga'
@@ -2762,7 +2762,7 @@ SELECT
   1::smallint AS num_partidos,
   e.num_asistencia,
   e.num_capacidad,
-  CASE WHEN e.num_asistencia IS NOT NULL AND e.num_capacidad > 0 THEN ROUND((e.num_asistencia::numeric / e.num_capacidad) * 100, 2) ELSE NULL END AS pct_ocupacion,
+  CASE WHEN e.num_asistencia IS NOT NULL AND e.num_capacidad &gt; 0 THEN ROUND((e.num_asistencia::numeric / e.num_capacidad) * 100, 2) ELSE NULL END AS pct_ocupacion,
   e.num_goles_local,
   e.num_goles_visitante,
   (e.num_goles_local + e.num_goles_visitante)::smallint AS num_goles_total,
@@ -2775,11 +2775,11 @@ SELECT
   e.num_ranking_local,
   e.num_ranking_visitante,
   CASE WHEN e.num_ranking_local IS NOT NULL AND e.num_ranking_visitante IS NOT NULL THEN ABS(e.num_ranking_local - e.num_ranking_visitante)::smallint ELSE NULL END AS num_dif_ranking_abs,
-  CASE WHEN e.num_ranking_local IS NOT NULL AND e.num_ranking_visitante IS NOT NULL AND ABS(e.num_ranking_local - e.num_ranking_visitante) >= 20 THEN 1::smallint ELSE 0::smallint END AS num_partidos_desiguales,
+  CASE WHEN e.num_ranking_local IS NOT NULL AND e.num_ranking_visitante IS NOT NULL AND ABS(e.num_ranking_local - e.num_ranking_visitante) &gt;= 20 THEN 1::smallint ELSE 0::smallint END AS num_partidos_desiguales,
   CASE
     WHEN e.num_ranking_local IS NOT NULL AND e.num_ranking_visitante IS NOT NULL AND (
-      (e.num_goles_local > e.num_goles_visitante AND (e.num_ranking_local - e.num_ranking_visitante) >= 15) OR
-      (e.num_goles_visitante > e.num_goles_local AND (e.num_ranking_visitante - e.num_ranking_local) >= 15)
+      (e.num_goles_local &gt; e.num_goles_visitante AND (e.num_ranking_local - e.num_ranking_visitante) &gt;= 15) OR
+      (e.num_goles_visitante &gt; e.num_goles_local AND (e.num_ranking_visitante - e.num_ranking_local) &gt;= 15)
     ) THEN 1::smallint ELSE 0::smallint
   END AS num_sorpresas
 FROM enriquecido e
@@ -2792,7 +2792,7 @@ JOIN dw.d_contexto_partido dc
  AND dc.es_hubo_expulsion = e.es_hubo_expulsion
 ORDER BY e.id_partido_nk;</sql>
     <limit>0</limit>
-    <lookup/>
+    <lookup />
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
     <lazy_conversion_active>N</lazy_conversion_active>
@@ -2806,10 +2806,10 @@ ORDER BY e.id_partido_nk;</sql>
         <precision>-1</precision>
         <origin>in_f_partido</origin>
         <comments>id_partido_nk</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2832,7 +2832,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2855,7 +2855,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2878,7 +2878,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2901,7 +2901,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2924,7 +2924,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2947,7 +2947,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2970,7 +2970,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -2993,7 +2993,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3016,7 +3016,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3039,7 +3039,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3062,7 +3062,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3082,10 +3082,10 @@ ORDER BY e.id_partido_nk;</sql>
         <precision>-1</precision>
         <origin>in_f_partido</origin>
         <comments>des_grupo</comments>
-        <conversion_Mask/>
+        <conversion_Mask />
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3108,7 +3108,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3131,7 +3131,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3154,7 +3154,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3177,7 +3177,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3200,7 +3200,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3222,8 +3222,8 @@ ORDER BY e.id_partido_nk;</sql>
         <comments>pct_ocupacion</comments>
         <conversion_Mask>######0.0###################;-######0.0###################</conversion_Mask>
         <decimal_symbol>.</decimal_symbol>
-        <grouping_symbol/>
-        <currency_symbol/>
+        <grouping_symbol />
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3246,7 +3246,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3269,7 +3269,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3292,7 +3292,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3315,7 +3315,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3338,7 +3338,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3361,7 +3361,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3384,7 +3384,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3407,7 +3407,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3430,7 +3430,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3453,7 +3453,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3476,7 +3476,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3499,7 +3499,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3522,7 +3522,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3545,7 +3545,7 @@ ORDER BY e.id_partido_nk;</sql>
         <conversion_Mask>####0;-####0</conversion_Mask>
         <decimal_symbol>,</decimal_symbol>
         <grouping_symbol>.</grouping_symbol>
-        <currency_symbol/>
+        <currency_symbol />
         <trim_type>none</trim_type>
         <case_insensitive>N</case_insensitive>
         <collator_disabled>Y</collator_disabled>
@@ -3558,8 +3558,8 @@ ORDER BY e.id_partido_nk;</sql>
         <lenient_string_to_number>N</lenient_string_to_number>
       </value-meta>
     </row-meta>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -3575,13 +3575,13 @@ ORDER BY e.id_partido_nk;</sql>
   <step>
     <name>out_f_equipo_partido</name>
     <type>InsertUpdate</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <commit>100</commit>
@@ -3593,13 +3593,13 @@ ORDER BY e.id_partido_nk;</sql>
         <name>id_partido_nk</name>
         <field>id_partido_nk</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <key>
         <name>id_seleccion</name>
         <field>id_seleccion</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <value>
         <name>id_fecha</name>
@@ -3822,8 +3822,8 @@ ORDER BY e.id_partido_nk;</sql>
         <update>Y</update>
       </value>
     </lookup>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -3839,13 +3839,13 @@ ORDER BY e.id_partido_nk;</sql>
   <step>
     <name>out_f_participacion</name>
     <type>InsertUpdate</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <commit>100</commit>
@@ -3857,13 +3857,13 @@ ORDER BY e.id_partido_nk;</sql>
         <name>id_torneo</name>
         <field>id_torneo</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <key>
         <name>id_seleccion</name>
         <field>id_seleccion</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <value>
         <name>id_torneo</name>
@@ -3956,8 +3956,8 @@ ORDER BY e.id_partido_nk;</sql>
         <update>Y</update>
       </value>
     </lookup>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -3973,13 +3973,13 @@ ORDER BY e.id_partido_nk;</sql>
   <step>
     <name>out_f_partido</name>
     <type>InsertUpdate</type>
-    <description/>
+    <description />
     <distribute>Y</distribute>
-    <custom_distribution/>
+    <custom_distribution />
     <copies>1</copies>
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
     <connection>PG_Mundial</connection>
     <commit>100</commit>
@@ -3991,7 +3991,7 @@ ORDER BY e.id_partido_nk;</sql>
         <name>id_partido_nk</name>
         <field>id_partido_nk</field>
         <condition>=</condition>
-        <name2/>
+        <name2 />
       </key>
       <value>
         <name>id_partido_nk</name>
@@ -4159,8 +4159,8 @@ ORDER BY e.id_partido_nk;</sql>
         <update>Y</update>
       </value>
     </lookup>
-    <attributes/>
-    <cluster_schema/>
+    <attributes />
+    <cluster_schema />
     <remotesteps>
       <input>
       </input>
@@ -4178,5 +4178,5 @@ ORDER BY e.id_partido_nk;</sql>
   <slave-step-copy-partition-distribution>
   </slave-step-copy-partition-distribution>
   <slave_transformation>N</slave_transformation>
-  <attributes/>
+  <attributes />
 </transformation>
