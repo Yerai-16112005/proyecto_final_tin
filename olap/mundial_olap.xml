@@ -1,0 +1,840 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================================
+  Esquema Mondrian 3.x · DW "Mundial FIFA 2010-2026" · PostgreSQL (esquema dw)
+  Compatible con Pentaho Schema Workbench 3.x y LinceBI.
+  Generado a partir de dw-mundial/initdb/01_dw_mundial_ddl_2010_2026.sql
+
+  CUBOS
+    1. Equipo-Partido   dw.f_equipo_partido   (grano: equipo x partido, 2 filas por partido)
+    2. Partido          dw.f_partido          (grano: partido)
+    3. Gol              dw.f_gol              (grano: gol)
+    4. Tarjeta          dw.f_tarjeta          (grano: tarjeta)
+    5. Participacion    dw.f_participacion    (grano: seleccion x torneo)
+    6. Penalti tanda    dw.f_penalti_tanda    (grano: lanzamiento de tanda)
+    7. Mundial          cubo virtual (Equipo-Partido + Gol + Tarjeta), util para
+                        cuadrar goles y tarjetas entre tablas de hechos (reglas DW05/DW06)
+
+  NOTAS
+    - Roles de dimension: "Seleccion rival", "Seleccion del goleador" y
+      "Fase alcanzada" reutilizan las dimensiones compartidas Seleccion y Fase.
+    - Seleccion es SCD2: los miembros se agrupan por clave natural
+      (id_seleccion_nk) y la union con los hechos va por la clave sustituta.
+      La jerarquia "Epoca" muestra el nombre historico de cada version.
+    - dw.d_arbitro / d_jugador / d_hora / d_minuto tienen fila comodin (-1).
+  ============================================================================
+-->
+<Schema name="Mundial">
+
+  <!-- ===================================================================== -->
+  <!--  DIMENSIONES COMPARTIDAS                                              -->
+  <!-- ===================================================================== -->
+
+  <Dimension name="Fecha" type="TimeDimension">
+    <Hierarchy hasAll="true" allMemberName="Todas las fechas" primaryKey="id_fecha">
+      <Table name="d_fecha" schema="dw"/>
+      <Level name="Año" column="id_anyo" type="Numeric" uniqueMembers="true" levelType="TimeYears"/>
+      <Level name="Trimestre" column="id_trimestre" nameColumn="des_trimestre" ordinalColumn="id_trimestre"
+             type="Numeric" uniqueMembers="true" levelType="TimeQuarters"/>
+      <Level name="Mes" column="id_mes" nameColumn="des_mes" ordinalColumn="id_mes"
+             type="Numeric" uniqueMembers="true" levelType="TimeMonths"/>
+      <Level name="Día" column="id_fecha" nameColumn="fecha" ordinalColumn="id_fecha"
+             type="Numeric" uniqueMembers="true" levelType="TimeDays">
+        <Property name="Día de la semana" column="des_dia_semana" type="String"/>
+        <Property name="Semana ISO" column="num_semana_iso" type="Numeric"/>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+
+  <!-- Dimension de dias de la semana (se une a d_fecha por id_fecha) -->
+  <Dimension name="Día de la semana">
+    <Hierarchy hasAll="true" allMemberName="Todos los días" primaryKey="id_fecha">
+      <Table name="d_fecha" schema="dw"/>
+      <Level name="Día de la semana" column="num_dia_semana" nameColumn="des_dia_semana"
+             ordinalColumn="num_dia_semana" type="Numeric" uniqueMembers="true"/>
+    </Hierarchy>
+    <Hierarchy name="Fin de semana" hasAll="true" allMemberName="Todos" primaryKey="id_fecha">
+      <Table name="d_fecha" schema="dw"/>
+      <Level name="Fin de semana" column="es_fin_semana" type="Boolean" ordinalColumn="es_fin_semana"
+             uniqueMembers="true">
+        <NameExpression>
+          <SQL dialect="generic">CASE WHEN es_fin_semana THEN 'Fin de semana' ELSE 'Entre semana' END</SQL>
+        </NameExpression>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+
+  <Dimension name="Hora">
+    <Hierarchy hasAll="true" allMemberName="Todas las horas" primaryKey="id_hora">
+      <Table name="d_hora" schema="dw"/>
+      <Level name="Franja" column="id_franja" nameColumn="des_franja" ordinalColumn="id_franja"
+             type="Numeric" uniqueMembers="true"/>
+      <Level name="Hora" column="id_hora" nameColumn="hora_hhmm" ordinalColumn="id_hora"
+             type="Numeric" uniqueMembers="true"/>
+    </Hierarchy>
+  </Dimension>
+
+  <Dimension name="Torneo">
+    <Hierarchy hasAll="true" allMemberName="Todos los torneos" primaryKey="id_torneo">
+      <Table name="d_torneo" schema="dw"/>
+      <Level name="Década" column="des_decada" type="String" uniqueMembers="true"/>
+      <Level name="Torneo" column="id_torneo" nameColumn="des_torneo" ordinalColumn="anyo"
+             type="Numeric" uniqueMembers="true">
+        <Property name="Año" column="anyo" type="Numeric"/>
+        <Property name="Anfitriones" column="des_paises_anfitriones" type="String"/>
+        <Property name="Nº anfitriones" column="num_paises_anfitriones" type="Numeric"/>
+        <Property name="Nº selecciones" column="num_selecciones" type="Numeric"/>
+        <Property name="Formato" column="des_formato" type="String"/>
+        <Property name="Nº grupos" column="num_grupos" type="Numeric"/>
+        <Property name="Nº partidos" column="num_partidos" type="Numeric"/>
+        <Property name="Nº estadios" column="num_estadios" type="Numeric"/>
+        <Property name="Campeón" column="des_campeon" type="String"/>
+      </Level>
+    </Hierarchy>
+    <Hierarchy name="Formato" hasAll="true" allMemberName="Todos los formatos" primaryKey="id_torneo">
+      <Table name="d_torneo" schema="dw"/>
+      <Level name="Formato" column="des_formato" type="String" uniqueMembers="true"/>
+    </Hierarchy>
+    <Hierarchy name="Con dieciseisavos" hasAll="true" allMemberName="Todos" primaryKey="id_torneo">
+      <Table name="d_torneo" schema="dw"/>
+      <Level name="Con dieciseisavos" column="es_con_dieciseisavos" type="Boolean"
+             ordinalColumn="es_con_dieciseisavos" uniqueMembers="true">
+        <NameExpression>
+          <SQL dialect="generic">CASE WHEN es_con_dieciseisavos THEN 'Con dieciseisavos' ELSE 'Sin dieciseisavos' END</SQL>
+        </NameExpression>
+      </Level>
+    </Hierarchy>
+    <Hierarchy name="País anfitrión" hasAll="true" allMemberName="Todos los anfitriones" primaryKey="id_torneo">
+      <Table name="d_torneo" schema="dw"/>
+      <Level name="País anfitrión" column="des_paises_anfitriones" type="String" uniqueMembers="true"/>
+    </Hierarchy>
+    <Hierarchy name="Campeón" hasAll="true" allMemberName="Todos los campeones" primaryKey="id_torneo">
+      <Table name="d_torneo" schema="dw"/>
+      <Level name="Campeón" column="des_campeon" type="String" uniqueMembers="true"/>
+    </Hierarchy>
+  </Dimension>
+
+  <Dimension name="Fase">
+    <Hierarchy hasAll="true" allMemberName="Todas las fases" primaryKey="id_fase">
+      <Table name="d_fase" schema="dw"/>
+      <Level name="Tipo de fase" column="id_tipo_fase" nameColumn="des_tipo_fase"
+             ordinalColumn="id_tipo_fase" type="Numeric" uniqueMembers="true"/>
+      <Level name="Fase" column="id_fase" nameColumn="des_fase" ordinalColumn="num_orden"
+             type="Numeric" uniqueMembers="true">
+        <Property name="Fase (EN)" column="des_fase_en" type="String"/>
+        <Property name="Código" column="id_fase_nk" type="String"/>
+      </Level>
+    </Hierarchy>
+    <Hierarchy name="Eliminatoria" hasAll="true" allMemberName="Todas" primaryKey="id_fase">
+      <Table name="d_fase" schema="dw"/>
+      <Level name="Eliminatoria" column="es_eliminatoria" type="Boolean" ordinalColumn="es_eliminatoria"
+             uniqueMembers="true">
+        <NameExpression>
+          <SQL dialect="generic">CASE WHEN es_eliminatoria THEN 'Eliminatoria' ELSE 'Fase de grupos' END</SQL>
+        </NameExpression>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+
+  <!-- Seleccion (SCD2). des_seleccion es el nombre actual y es constante entre
+       versiones de una misma clave natural, por eso es seguro usarlo como nombre. -->
+  <Dimension name="Selección">
+    <Hierarchy hasAll="true" allMemberName="Todas las selecciones" primaryKey="id_seleccion">
+      <Table name="d_seleccion" schema="dw"/>
+      <Level name="Confederación" column="cod_confederacion" nameColumn="des_confederacion"
+             type="String" uniqueMembers="true"/>
+      <Level name="Selección" column="id_seleccion_nk" nameColumn="des_seleccion" ordinalColumn="des_seleccion"
+             type="String" uniqueMembers="true">
+        <Property name="Código FIFA" column="cod_fifa" type="String"/>
+        <Property name="ISO3" column="cod_iso3" type="String"/>
+        <Property name="Nombre en español" column="des_seleccion_es" type="String"/>
+        <Property name="Región" column="des_region" type="String"/>
+      </Level>
+    </Hierarchy>
+    <Hierarchy name="Región" hasAll="true" allMemberName="Todas las regiones" primaryKey="id_seleccion">
+      <Table name="d_seleccion" schema="dw"/>
+      <Level name="Región" column="des_region" type="String" uniqueMembers="true"/>
+      <Level name="Selección" column="id_seleccion_nk" nameColumn="des_seleccion" ordinalColumn="des_seleccion"
+             type="String" uniqueMembers="true"/>
+    </Hierarchy>
+    <!-- Nombre historico (version SCD2) de la seleccion -->
+    <Hierarchy name="Época" hasAll="true" allMemberName="Todas las épocas" primaryKey="id_seleccion">
+      <Table name="d_seleccion" schema="dw"/>
+      <Level name="Selección (época)" column="id_seleccion" nameColumn="des_seleccion_epoca"
+             ordinalColumn="des_seleccion_epoca" type="Numeric" uniqueMembers="true">
+        <Property name="Versión" column="num_version" type="Numeric"/>
+        <Property name="Inicio validez" column="fecha_inicio_validez" type="String"/>
+        <Property name="Fin validez" column="fecha_fin_validez" type="String"/>
+        <Property name="Nombre anterior" column="des_nombre_anterior" type="String"/>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+
+  <Dimension name="Estadio">
+    <Hierarchy hasAll="true" allMemberName="Todos los estadios" primaryKey="id_estadio">
+      <Table name="d_estadio" schema="dw"/>
+      <Level name="País" column="des_pais" type="String" uniqueMembers="true"/>
+      <Level name="Ciudad" column="des_ciudad" type="String" uniqueMembers="false"/>
+      <Level name="Estadio" column="id_estadio" nameColumn="des_estadio" ordinalColumn="des_estadio"
+             type="Numeric" uniqueMembers="true">
+        <Property name="Nombre FIFA" column="des_estadio_fifa" type="String"/>
+        <Property name="Capacidad" column="num_capacidad" type="Numeric"/>
+        <Property name="Altitud (m)" column="num_altitud_m" type="Numeric"/>
+        <Property name="Latitud" column="num_latitud" type="Numeric"/>
+        <Property name="Longitud" column="num_longitud" type="Numeric"/>
+        <Property name="Huso horario" column="des_huso_horario" type="String"/>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+
+  <Dimension name="Árbitro">
+    <Hierarchy hasAll="true" allMemberName="Todos los árbitros" primaryKey="id_arbitro">
+      <Table name="d_arbitro" schema="dw"/>
+      <Level name="Confederación" type="String" uniqueMembers="true">
+        <KeyExpression>
+          <SQL dialect="generic">COALESCE(cod_confederacion, 'Desconocida')</SQL>
+        </KeyExpression>
+      </Level>
+      <Level name="País" type="String" uniqueMembers="false">
+        <KeyExpression>
+          <SQL dialect="generic">COALESCE(des_pais, 'Desconocido')</SQL>
+        </KeyExpression>
+      </Level>
+      <Level name="Árbitro" column="id_arbitro" nameColumn="des_arbitro" ordinalColumn="des_arbitro"
+             type="Numeric" uniqueMembers="true">
+        <Property name="Género" column="des_genero" type="String"/>
+      </Level>
+    </Hierarchy>
+    <Hierarchy name="Género" hasAll="true" allMemberName="Todos" primaryKey="id_arbitro">
+      <Table name="d_arbitro" schema="dw"/>
+      <Level name="Género" column="des_genero" type="String" uniqueMembers="true"/>
+    </Hierarchy>
+  </Dimension>
+
+  <Dimension name="Jugador">
+    <Hierarchy hasAll="true" allMemberName="Todos los jugadores" primaryKey="id_jugador">
+      <Table name="d_jugador" schema="dw"/>
+      <Level name="Posición" column="des_posicion" type="String" uniqueMembers="true"/>
+      <Level name="Jugador" column="id_jugador" nameColumn="des_jugador" ordinalColumn="des_jugador"
+             type="Numeric" uniqueMembers="true">
+        <Property name="Nombre" column="des_nombre" type="String"/>
+        <Property name="Apellidos" column="des_apellidos" type="String"/>
+        <Property name="Fecha de nacimiento" column="fecha_nacimiento" type="String"/>
+        <Property name="Fuente" column="cod_fuente" type="String"/>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+
+  <Dimension name="Minuto">
+    <Hierarchy hasAll="true" allMemberName="Todos los minutos" primaryKey="id_minuto">
+      <Table name="d_minuto" schema="dw"/>
+      <Level name="Periodo" column="id_periodo" nameColumn="des_periodo" ordinalColumn="id_periodo"
+             type="Numeric" uniqueMembers="true"/>
+      <Level name="Tramo de 15 min" column="id_tramo15" nameColumn="des_tramo15" ordinalColumn="id_tramo15"
+             type="Numeric" uniqueMembers="true"/>
+      <Level name="Minuto" column="id_minuto" nameColumn="des_etiqueta" ordinalColumn="id_minuto"
+             type="Numeric" uniqueMembers="true">
+        <Property name="Minuto reglamentario" column="num_minuto_reglamentario" type="Numeric"/>
+        <Property name="Minuto añadido" column="num_minuto_anyadido" type="Numeric"/>
+      </Level>
+    </Hierarchy>
+    <Hierarchy name="Tramo de 30 min" hasAll="true" allMemberName="Todos los tramos" primaryKey="id_minuto">
+      <Table name="d_minuto" schema="dw"/>
+      <Level name="Tramo de 30 min" column="id_tramo30" nameColumn="des_tramo30" ordinalColumn="id_tramo30"
+             type="Numeric" uniqueMembers="true"/>
+    </Hierarchy>
+    <Hierarchy name="Tiempo añadido" hasAll="true" allMemberName="Todos" primaryKey="id_minuto">
+      <Table name="d_minuto" schema="dw"/>
+      <Level name="Tiempo añadido" column="es_tiempo_anyadido" type="Boolean" ordinalColumn="es_tiempo_anyadido"
+             uniqueMembers="true">
+        <NameExpression>
+          <SQL dialect="generic">CASE WHEN es_tiempo_anyadido THEN 'Tiempo añadido' ELSE 'Tiempo reglamentario' END</SQL>
+        </NameExpression>
+      </Level>
+    </Hierarchy>
+    <Hierarchy name="Prórroga" hasAll="true" allMemberName="Todos" primaryKey="id_minuto">
+      <Table name="d_minuto" schema="dw"/>
+      <Level name="Prórroga" column="es_prorroga" type="Boolean" ordinalColumn="es_prorroga"
+             uniqueMembers="true">
+        <NameExpression>
+          <SQL dialect="generic">CASE WHEN es_prorroga THEN 'Prórroga' ELSE 'Tiempo normal' END</SQL>
+        </NameExpression>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+
+  <Dimension name="Tipo de gol">
+    <Hierarchy hasAll="true" allMemberName="Todos los tipos" primaryKey="id_tipo_gol">
+      <Table name="d_tipo_gol" schema="dw"/>
+      <Level name="Tipo de gol" column="id_tipo_gol" nameColumn="des_tipo_gol" ordinalColumn="id_tipo_gol"
+             type="Numeric" uniqueMembers="true"/>
+    </Hierarchy>
+  </Dimension>
+
+  <Dimension name="Tipo de tarjeta">
+    <Hierarchy hasAll="true" allMemberName="Todas las tarjetas" primaryKey="id_tipo_tarjeta">
+      <Table name="d_tipo_tarjeta" schema="dw"/>
+      <Level name="Tipo de tarjeta" column="id_tipo_tarjeta" nameColumn="des_tipo_tarjeta"
+             ordinalColumn="id_tipo_tarjeta" type="Numeric" uniqueMembers="true">
+        <Property name="Peso disciplinario" column="num_peso_disciplinario" type="Numeric"/>
+      </Level>
+    </Hierarchy>
+    <Hierarchy name="Expulsión" hasAll="true" allMemberName="Todas" primaryKey="id_tipo_tarjeta">
+      <Table name="d_tipo_tarjeta" schema="dw"/>
+      <Level name="Expulsión" column="es_expulsion" type="Boolean" ordinalColumn="es_expulsion"
+             uniqueMembers="true">
+        <NameExpression>
+          <SQL dialect="generic">CASE WHEN es_expulsion THEN 'Expulsión' ELSE 'Amonestación' END</SQL>
+        </NameExpression>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+
+  <!-- Mini-dimension de resultado: cada atributo es una jerarquia independiente -->
+  <Dimension name="Resultado">
+    <Hierarchy name="Resultado" hasAll="true" allMemberName="Todos los resultados" primaryKey="id_resultado">
+      <Table name="d_resultado" schema="dw"/>
+      <Level name="Resultado" column="des_resultado" type="String" uniqueMembers="true"/>
+    </Hierarchy>
+    <Hierarchy name="Decidido en" hasAll="true" allMemberName="Todos" primaryKey="id_resultado">
+      <Table name="d_resultado" schema="dw"/>
+      <Level name="Decidido en" column="des_decidido_en" type="String" uniqueMembers="true"/>
+    </Hierarchy>
+    <Hierarchy name="Rol" hasAll="true" allMemberName="Todos" primaryKey="id_resultado">
+      <Table name="d_resultado" schema="dw"/>
+      <Level name="Rol" column="des_rol" type="String" uniqueMembers="true"/>
+    </Hierarchy>
+    <Hierarchy name="Es anfitrión" hasAll="true" allMemberName="Todos" primaryKey="id_resultado">
+      <Table name="d_resultado" schema="dw"/>
+      <Level name="Es anfitrión" column="es_anfitrion" type="Boolean" ordinalColumn="es_anfitrion"
+             uniqueMembers="true">
+        <NameExpression>
+          <SQL dialect="generic">CASE WHEN es_anfitrion THEN 'Anfitrión' ELSE 'No anfitrión' END</SQL>
+        </NameExpression>
+      </Level>
+    </Hierarchy>
+    <Hierarchy name="Portería a cero" hasAll="true" allMemberName="Todos" primaryKey="id_resultado">
+      <Table name="d_resultado" schema="dw"/>
+      <Level name="Portería a cero" column="es_porteria_cero" type="Boolean" ordinalColumn="es_porteria_cero"
+             uniqueMembers="true">
+        <NameExpression>
+          <SQL dialect="generic">CASE WHEN es_porteria_cero THEN 'Portería a cero' ELSE 'Encajó gol' END</SQL>
+        </NameExpression>
+      </Level>
+    </Hierarchy>
+    <Hierarchy name="Goleada" hasAll="true" allMemberName="Todos" primaryKey="id_resultado">
+      <Table name="d_resultado" schema="dw"/>
+      <Level name="Goleada" column="es_goleada" type="Boolean" ordinalColumn="es_goleada"
+             uniqueMembers="true">
+        <NameExpression>
+          <SQL dialect="generic">CASE WHEN es_goleada THEN 'Goleada' ELSE 'Resultado normal' END</SQL>
+        </NameExpression>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+
+  <!-- Mini-dimension de contexto del partido (f_partido) -->
+  <Dimension name="Contexto del partido">
+    <Hierarchy name="Decidido en" hasAll="true" allMemberName="Todos" primaryKey="id_contexto">
+      <Table name="d_contexto_partido" schema="dw"/>
+      <Level name="Decidido en" column="des_decidido_en" type="String" uniqueMembers="true"/>
+    </Hierarchy>
+    <Hierarchy name="Juega anfitrión" hasAll="true" allMemberName="Todos" primaryKey="id_contexto">
+      <Table name="d_contexto_partido" schema="dw"/>
+      <Level name="Juega anfitrión" column="es_juega_anfitrion" type="Boolean" ordinalColumn="es_juega_anfitrion"
+             uniqueMembers="true">
+        <NameExpression>
+          <SQL dialect="generic">CASE WHEN es_juega_anfitrion THEN 'Juega el anfitrión' ELSE 'Sin anfitrión' END</SQL>
+        </NameExpression>
+      </Level>
+    </Hierarchy>
+    <Hierarchy name="Selección top" hasAll="true" allMemberName="Todos" primaryKey="id_contexto">
+      <Table name="d_contexto_partido" schema="dw"/>
+      <Level name="Selección top" column="es_hay_seleccion_top" type="Boolean" ordinalColumn="es_hay_seleccion_top"
+             uniqueMembers="true">
+        <NameExpression>
+          <SQL dialect="generic">CASE WHEN es_hay_seleccion_top THEN 'Con selección top' ELSE 'Sin selección top' END</SQL>
+        </NameExpression>
+      </Level>
+    </Hierarchy>
+    <Hierarchy name="Misma confederación" hasAll="true" allMemberName="Todos" primaryKey="id_contexto">
+      <Table name="d_contexto_partido" schema="dw"/>
+      <Level name="Misma confederación" column="es_misma_confederacion" type="Boolean"
+             ordinalColumn="es_misma_confederacion" uniqueMembers="true">
+        <NameExpression>
+          <SQL dialect="generic">CASE WHEN es_misma_confederacion THEN 'Misma confederación' ELSE 'Distinta confederación' END</SQL>
+        </NameExpression>
+      </Level>
+    </Hierarchy>
+    <Hierarchy name="Goleada" hasAll="true" allMemberName="Todos" primaryKey="id_contexto">
+      <Table name="d_contexto_partido" schema="dw"/>
+      <Level name="Goleada" column="es_goleada" type="Boolean" ordinalColumn="es_goleada" uniqueMembers="true">
+        <NameExpression>
+          <SQL dialect="generic">CASE WHEN es_goleada THEN 'Goleada' ELSE 'Resultado normal' END</SQL>
+        </NameExpression>
+      </Level>
+    </Hierarchy>
+    <Hierarchy name="Hubo expulsión" hasAll="true" allMemberName="Todos" primaryKey="id_contexto">
+      <Table name="d_contexto_partido" schema="dw"/>
+      <Level name="Hubo expulsión" column="es_hubo_expulsion" type="Boolean" ordinalColumn="es_hubo_expulsion"
+             uniqueMembers="true">
+        <NameExpression>
+          <SQL dialect="generic">CASE WHEN es_hubo_expulsion THEN 'Con expulsión' ELSE 'Sin expulsión' END</SQL>
+        </NameExpression>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+
+  <!-- ===================================================================== -->
+  <!--  CUBO 1: EQUIPO-PARTIDO                                               -->
+  <!-- ===================================================================== -->
+
+  <Cube name="Equipo-Partido" caption="Equipo-Partido" cache="true" enabled="true">
+    <Table name="f_equipo_partido" schema="dw"/>
+
+    <DimensionUsage name="Fecha" source="Fecha" foreignKey="id_fecha"/>
+    <DimensionUsage name="Día de la semana" source="Día de la semana" foreignKey="id_fecha"/>
+    <DimensionUsage name="Hora" source="Hora" foreignKey="id_hora"/>
+    <DimensionUsage name="Torneo" source="Torneo" foreignKey="id_torneo"/>
+    <DimensionUsage name="Fase" source="Fase" foreignKey="id_fase"/>
+    <DimensionUsage name="Estadio" source="Estadio" foreignKey="id_estadio"/>
+    <DimensionUsage name="Selección" source="Selección" foreignKey="id_seleccion"/>
+    <DimensionUsage name="Selección rival" source="Selección" foreignKey="id_seleccion_rival"/>
+    <DimensionUsage name="Árbitro" source="Árbitro" foreignKey="id_arbitro"/>
+    <DimensionUsage name="Resultado" source="Resultado" foreignKey="id_resultado"/>
+
+    <!-- Dimensiones degeneradas (columnas del propio hecho) -->
+    <Dimension name="Grupo">
+      <Hierarchy hasAll="true" allMemberName="Todos los grupos">
+        <Level name="Grupo" column="des_grupo" type="String" uniqueMembers="false"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Jornada">
+      <Hierarchy hasAll="true" allMemberName="Todas las jornadas">
+        <Level name="Jornada" column="num_jornada" type="Numeric" uniqueMembers="false"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Día del torneo">
+      <Hierarchy hasAll="true" allMemberName="Todos los días">
+        <Level name="Día del torneo" column="num_dia_torneo" type="Numeric" uniqueMembers="false"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Fuente estadísticas">
+      <Hierarchy hasAll="true" allMemberName="Todas las fuentes">
+        <Level name="Fuente" column="des_fuente_stats" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Partido">
+      <Hierarchy hasAll="true" allMemberName="Todos los partidos">
+        <Level name="Partido" column="id_partido_nk" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+
+    <!-- Medidas base -->
+    <Measure name="Partidos (equipo-partido)" column="num_partidos" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Partidos distintos" column="id_partido_nk" aggregator="distinct-count" formatString="#,##0"/>
+    <Measure name="Goles a favor" column="num_goles_favor" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Goles en contra" column="num_goles_contra" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Diferencia de goles" column="num_dif_gol" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Victorias" column="num_victorias" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Empates" column="num_empates" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Derrotas" column="num_derrotas" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Puntos de grupo" column="num_puntos_grupo" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Porterías a cero" column="num_porterias_cero" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Prórrogas" column="num_prorroga" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Tandas de penaltis" column="num_tanda_penaltis" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Penaltis tanda a favor" column="num_penaltis_tanda_favor" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Penaltis tanda en contra" column="num_penaltis_tanda_contra" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Minutos jugados" column="num_minutos_jugados" aggregator="sum" formatString="#,##0"/>
+
+    <Measure name="Amarillas" column="num_amarillas" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Rojas directas" column="num_rojas_directas" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Dobles amarillas" column="num_dobles_amarillas" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Expulsiones" column="num_expulsiones" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Puntos de disciplina" column="num_puntos_disciplina" aggregator="sum" formatString="#,##0"/>
+
+    <Measure name="Remates" column="num_remates" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Remates a puerta" column="num_remates_puerta" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Faltas" column="num_faltas" aggregator="sum" formatString="#,##0"/>
+    <Measure name="xG" column="num_xg" aggregator="sum" formatString="#,##0.00"/>
+    <Measure name="Posesión media (%)" column="pct_posesion" aggregator="avg" formatString="#,##0.0"/>
+
+    <Measure name="Ranking FIFA medio" column="num_ranking_fifa" aggregator="avg" formatString="#,##0.0"/>
+    <Measure name="Ranking FIFA rival medio" column="num_ranking_fifa_rival" aggregator="avg" formatString="#,##0.0"/>
+    <Measure name="Diferencia de ranking media" column="num_dif_ranking" aggregator="avg" formatString="#,##0.0"/>
+    <Measure name="Victorias sorpresa" column="num_victorias_sorpresa" aggregator="sum" formatString="#,##0"/>
+
+    <!-- Medidas calculadas -->
+    <CalculatedMember name="Goles a favor por partido" dimension="Measures" formatString="#,##0.00">
+      <Formula>IIF([Measures].[Partidos (equipo-partido)] = 0, NULL, [Measures].[Goles a favor] / [Measures].[Partidos (equipo-partido)])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="Goles en contra por partido" dimension="Measures" formatString="#,##0.00">
+      <Formula>IIF([Measures].[Partidos (equipo-partido)] = 0, NULL, [Measures].[Goles en contra] / [Measures].[Partidos (equipo-partido)])</Formula>
+    </CalculatedMember>
+    <!-- Goles totales del partido: (GF+GC)/filas equipo-partido es correcto con o sin selección en el filtro -->
+    <CalculatedMember name="Goles totales por partido" dimension="Measures" formatString="#,##0.00">
+      <Formula>IIF([Measures].[Partidos (equipo-partido)] = 0, NULL, ([Measures].[Goles a favor] + [Measures].[Goles en contra]) / [Measures].[Partidos (equipo-partido)])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Victorias" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Partidos (equipo-partido)] = 0, NULL, [Measures].[Victorias] / [Measures].[Partidos (equipo-partido)])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Empates" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Partidos (equipo-partido)] = 0, NULL, [Measures].[Empates] / [Measures].[Partidos (equipo-partido)])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Derrotas" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Partidos (equipo-partido)] = 0, NULL, [Measures].[Derrotas] / [Measures].[Partidos (equipo-partido)])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Porterías a cero" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Partidos (equipo-partido)] = 0, NULL, [Measures].[Porterías a cero] / [Measures].[Partidos (equipo-partido)])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Partidos con prórroga" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Partidos (equipo-partido)] = 0, NULL, [Measures].[Prórrogas] / [Measures].[Partidos (equipo-partido)])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="Puntos disciplina por partido" dimension="Measures" formatString="#,##0.00">
+      <Formula>IIF([Measures].[Partidos (equipo-partido)] = 0, NULL, [Measures].[Puntos de disciplina] / [Measures].[Partidos (equipo-partido)])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="Tarjetas por partido" dimension="Measures" formatString="#,##0.00">
+      <Formula>IIF([Measures].[Partidos (equipo-partido)] = 0, NULL, ([Measures].[Amarillas] + [Measures].[Rojas directas]) / [Measures].[Partidos (equipo-partido)])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Remates a puerta" dimension="Measures" formatString="0.0%">
+      <Formula>IIF(IsEmpty([Measures].[Remates]) OR [Measures].[Remates] = 0, NULL, [Measures].[Remates a puerta] / [Measures].[Remates])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Conversión de remates" dimension="Measures" formatString="0.0%">
+      <Formula>IIF(IsEmpty([Measures].[Remates]) OR [Measures].[Remates] = 0, NULL, [Measures].[Goles a favor] / [Measures].[Remates])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Victorias sorpresa" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Victorias] = 0, NULL, [Measures].[Victorias sorpresa] / [Measures].[Victorias])</Formula>
+    </CalculatedMember>
+  </Cube>
+
+  <!-- ===================================================================== -->
+  <!--  CUBO 2: PARTIDO                                                      -->
+  <!-- ===================================================================== -->
+
+  <Cube name="Partido" caption="Partido" cache="true" enabled="true">
+    <Table name="f_partido" schema="dw"/>
+
+    <DimensionUsage name="Fecha" source="Fecha" foreignKey="id_fecha"/>
+    <DimensionUsage name="Día de la semana" source="Día de la semana" foreignKey="id_fecha"/>
+    <DimensionUsage name="Hora" source="Hora" foreignKey="id_hora"/>
+    <DimensionUsage name="Torneo" source="Torneo" foreignKey="id_torneo"/>
+    <DimensionUsage name="Fase" source="Fase" foreignKey="id_fase"/>
+    <DimensionUsage name="Estadio" source="Estadio" foreignKey="id_estadio"/>
+    <DimensionUsage name="Selección local" source="Selección" foreignKey="id_seleccion_local"/>
+    <DimensionUsage name="Selección visitante" source="Selección" foreignKey="id_seleccion_visitante"/>
+    <DimensionUsage name="Árbitro" source="Árbitro" foreignKey="id_arbitro"/>
+    <DimensionUsage name="Contexto del partido" source="Contexto del partido" foreignKey="id_contexto"/>
+
+    <Dimension name="Grupo">
+      <Hierarchy hasAll="true" allMemberName="Todos los grupos">
+        <Level name="Grupo" column="des_grupo" type="String" uniqueMembers="false"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Jornada">
+      <Hierarchy hasAll="true" allMemberName="Todas las jornadas">
+        <Level name="Jornada" column="num_jornada" type="Numeric" uniqueMembers="false"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Día del torneo">
+      <Hierarchy hasAll="true" allMemberName="Todos los días">
+        <Level name="Día del torneo" column="num_dia_torneo" type="Numeric" uniqueMembers="false"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Partido">
+      <Hierarchy hasAll="true" allMemberName="Todos los partidos">
+        <Level name="Partido" column="id_partido_nk" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+
+    <Measure name="Partidos" column="num_partidos" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Goles local" column="num_goles_local" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Goles visitante" column="num_goles_visitante" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Goles totales" column="num_goles_total" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Diferencia de goles (abs.)" column="num_dif_gol_abs" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Partidos con prórroga" column="num_prorroga" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Partidos con tanda de penaltis" column="num_tanda_penaltis" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Duración nominal (min)" column="num_duracion_nominal" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Amarillas" column="num_amarillas" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Rojas" column="num_rojas" aggregator="sum" formatString="#,##0"/>
+
+    <Measure name="Asistencia total" column="num_asistencia" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Asistencia media" column="num_asistencia" aggregator="avg" formatString="#,##0"/>
+    <Measure name="Capacidad media" column="num_capacidad" aggregator="avg" formatString="#,##0"/>
+    <Measure name="Ocupación media (%)" column="pct_ocupacion" aggregator="avg" formatString="#,##0.0"/>
+
+    <Measure name="Ranking local medio" column="num_ranking_local" aggregator="avg" formatString="#,##0.0"/>
+    <Measure name="Ranking visitante medio" column="num_ranking_visitante" aggregator="avg" formatString="#,##0.0"/>
+    <Measure name="Diferencia de ranking (abs.) media" column="num_dif_ranking_abs" aggregator="avg" formatString="#,##0.0"/>
+    <Measure name="Partidos desiguales" column="num_partidos_desiguales" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Sorpresas" column="num_sorpresas" aggregator="sum" formatString="#,##0"/>
+
+    <CalculatedMember name="Goles por partido" dimension="Measures" formatString="#,##0.00">
+      <Formula>IIF([Measures].[Partidos] = 0, NULL, [Measures].[Goles totales] / [Measures].[Partidos])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="Goles local por partido" dimension="Measures" formatString="#,##0.00">
+      <Formula>IIF([Measures].[Partidos] = 0, NULL, [Measures].[Goles local] / [Measures].[Partidos])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="Goles visitante por partido" dimension="Measures" formatString="#,##0.00">
+      <Formula>IIF([Measures].[Partidos] = 0, NULL, [Measures].[Goles visitante] / [Measures].[Partidos])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Partidos con prórroga" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Partidos] = 0, NULL, [Measures].[Partidos con prórroga] / [Measures].[Partidos])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Partidos con tanda" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Partidos] = 0, NULL, [Measures].[Partidos con tanda de penaltis] / [Measures].[Partidos])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="Tarjetas por partido" dimension="Measures" formatString="#,##0.00">
+      <Formula>IIF([Measures].[Partidos] = 0, NULL, ([Measures].[Amarillas] + [Measures].[Rojas]) / [Measures].[Partidos])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Partidos desiguales" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Partidos] = 0, NULL, [Measures].[Partidos desiguales] / [Measures].[Partidos])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Sorpresas sobre desiguales" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Partidos desiguales] = 0, NULL, [Measures].[Sorpresas] / [Measures].[Partidos desiguales])</Formula>
+    </CalculatedMember>
+  </Cube>
+
+  <!-- ===================================================================== -->
+  <!--  CUBO 3: GOL                                                          -->
+  <!-- ===================================================================== -->
+
+  <Cube name="Gol" caption="Gol" cache="true" enabled="true">
+    <Table name="f_gol" schema="dw"/>
+
+    <DimensionUsage name="Fecha" source="Fecha" foreignKey="id_fecha"/>
+    <DimensionUsage name="Día de la semana" source="Día de la semana" foreignKey="id_fecha"/>
+    <DimensionUsage name="Torneo" source="Torneo" foreignKey="id_torneo"/>
+    <DimensionUsage name="Fase" source="Fase" foreignKey="id_fase"/>
+    <DimensionUsage name="Estadio" source="Estadio" foreignKey="id_estadio"/>
+    <DimensionUsage name="Selección" source="Selección" foreignKey="id_seleccion"/>
+    <DimensionUsage name="Selección rival" source="Selección" foreignKey="id_seleccion_rival"/>
+    <DimensionUsage name="Selección del goleador" source="Selección" foreignKey="id_seleccion_jugador"/>
+    <DimensionUsage name="Jugador" source="Jugador" foreignKey="id_jugador"/>
+    <DimensionUsage name="Minuto" source="Minuto" foreignKey="id_minuto"/>
+    <DimensionUsage name="Tipo de gol" source="Tipo de gol" foreignKey="id_tipo_gol"/>
+
+    <Dimension name="Partido">
+      <Hierarchy hasAll="true" allMemberName="Todos los partidos">
+        <Level name="Partido" column="id_partido_nk" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Orden del gol en el partido">
+      <Hierarchy hasAll="true" allMemberName="Todos">
+        <Level name="Orden del gol" column="num_orden_gol_partido" type="Numeric" uniqueMembers="false"/>
+      </Hierarchy>
+    </Dimension>
+
+    <Measure name="Goles marcados" column="num_goles" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Goles de penalti" column="num_goles_penalti" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Autogoles" column="num_autogoles" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Primeros goles del partido" column="num_es_primer_gol" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Minuto medio del gol" column="num_minuto_absoluto" aggregator="avg" formatString="#,##0.0"/>
+    <Measure name="Diferencia de marcador tras el gol (media)" column="num_dif_marcador_tras_gol" aggregator="avg" formatString="#,##0.00"/>
+    <Measure name="Partidos con gol" column="id_partido_nk" aggregator="distinct-count" formatString="#,##0"/>
+
+    <CalculatedMember name="Goles de jugada" dimension="Measures" formatString="#,##0">
+      <Formula>[Measures].[Goles marcados] - [Measures].[Goles de penalti] - [Measures].[Autogoles]</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Goles de penalti" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Goles marcados] = 0, NULL, [Measures].[Goles de penalti] / [Measures].[Goles marcados])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Autogoles" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Goles marcados] = 0, NULL, [Measures].[Autogoles] / [Measures].[Goles marcados])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="Goles por partido con gol" dimension="Measures" formatString="#,##0.00">
+      <Formula>IIF([Measures].[Partidos con gol] = 0, NULL, [Measures].[Goles marcados] / [Measures].[Partidos con gol])</Formula>
+    </CalculatedMember>
+  </Cube>
+
+  <!-- ===================================================================== -->
+  <!--  CUBO 4: TARJETA                                                      -->
+  <!-- ===================================================================== -->
+
+  <Cube name="Tarjeta" caption="Tarjeta" cache="true" enabled="true">
+    <Table name="f_tarjeta" schema="dw"/>
+
+    <DimensionUsage name="Fecha" source="Fecha" foreignKey="id_fecha"/>
+    <DimensionUsage name="Día de la semana" source="Día de la semana" foreignKey="id_fecha"/>
+    <DimensionUsage name="Torneo" source="Torneo" foreignKey="id_torneo"/>
+    <DimensionUsage name="Fase" source="Fase" foreignKey="id_fase"/>
+    <DimensionUsage name="Estadio" source="Estadio" foreignKey="id_estadio"/>
+    <DimensionUsage name="Selección" source="Selección" foreignKey="id_seleccion"/>
+    <DimensionUsage name="Selección rival" source="Selección" foreignKey="id_seleccion_rival"/>
+    <DimensionUsage name="Jugador" source="Jugador" foreignKey="id_jugador"/>
+    <DimensionUsage name="Minuto" source="Minuto" foreignKey="id_minuto"/>
+    <DimensionUsage name="Tipo de tarjeta" source="Tipo de tarjeta" foreignKey="id_tipo_tarjeta"/>
+    <DimensionUsage name="Árbitro" source="Árbitro" foreignKey="id_arbitro"/>
+
+    <Dimension name="Partido">
+      <Hierarchy hasAll="true" allMemberName="Todos los partidos">
+        <Level name="Partido" column="id_partido_nk" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+
+    <Measure name="Tarjetas" column="num_tarjetas" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Amarillas" column="num_amarillas" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Rojas directas" column="num_rojas_directas" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Expulsiones" column="num_expulsiones" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Puntos de disciplina" column="num_puntos_disciplina" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Minuto medio de la tarjeta" column="num_minuto_absoluto" aggregator="avg" formatString="#,##0.0"/>
+    <Measure name="Partidos con tarjeta" column="id_partido_nk" aggregator="distinct-count" formatString="#,##0"/>
+
+    <CalculatedMember name="Tarjetas por partido con tarjeta" dimension="Measures" formatString="#,##0.00">
+      <Formula>IIF([Measures].[Partidos con tarjeta] = 0, NULL, [Measures].[Tarjetas] / [Measures].[Partidos con tarjeta])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Expulsiones sobre tarjetas" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Tarjetas] = 0, NULL, [Measures].[Expulsiones] / [Measures].[Tarjetas])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="Puntos de disciplina por tarjeta" dimension="Measures" formatString="#,##0.00">
+      <Formula>IIF([Measures].[Tarjetas] = 0, NULL, [Measures].[Puntos de disciplina] / [Measures].[Tarjetas])</Formula>
+    </CalculatedMember>
+  </Cube>
+
+  <!-- ===================================================================== -->
+  <!--  CUBO 5: PARTICIPACION (seleccion x torneo)                           -->
+  <!-- ===================================================================== -->
+
+  <Cube name="Participación" caption="Participación" cache="true" enabled="true">
+    <Table name="f_participacion" schema="dw"/>
+
+    <DimensionUsage name="Torneo" source="Torneo" foreignKey="id_torneo"/>
+    <DimensionUsage name="Selección" source="Selección" foreignKey="id_seleccion"/>
+    <DimensionUsage name="Fase alcanzada" source="Fase" foreignKey="id_fase_alcanzada"/>
+
+    <Dimension name="Grupo">
+      <Hierarchy hasAll="true" allMemberName="Todos los grupos">
+        <Level name="Grupo" column="des_grupo" type="String" uniqueMembers="false"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Posición final">
+      <Hierarchy hasAll="true" allMemberName="Todas las posiciones">
+        <Level name="Posición final" column="num_posicion_final" type="Numeric" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Posición en el grupo">
+      <Hierarchy hasAll="true" allMemberName="Todas las posiciones">
+        <Level name="Posición en el grupo" column="num_posicion_grupo" type="Numeric" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+
+    <Measure name="Participaciones" column="id_seleccion" aggregator="count" formatString="#,##0"/>
+    <Measure name="Partidos jugados" column="num_partidos" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Victorias" column="num_victorias" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Empates" column="num_empates" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Derrotas" column="num_derrotas" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Goles a favor" column="num_goles_favor" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Goles en contra" column="num_goles_contra" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Puntos de grupo" column="num_puntos_grupo" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Pasan fase de grupos" column="num_pasa_fase_grupos" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Mejores terceros" column="num_mejor_tercero" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Eliminadas en su primer cruce" column="num_eliminada_primera_ko" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Anfitriones" column="num_es_anfitrion" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Debutantes" column="num_es_debutante" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Mundiales previos (media)" column="num_mundiales_previos" aggregator="avg" formatString="#,##0.0"/>
+    <Measure name="Edad media de la plantilla" column="num_edad_media_plantilla" aggregator="avg" formatString="#,##0.0"/>
+    <Measure name="Jugadores en plantilla (media)" column="num_jugadores_plantilla" aggregator="avg" formatString="#,##0.0"/>
+    <Measure name="Ranking FIFA previo medio" column="num_ranking_fifa_previo" aggregator="avg" formatString="#,##0.0"/>
+    <Measure name="Mejor ranking FIFA previo" column="num_ranking_fifa_previo" aggregator="min" formatString="#,##0"/>
+    <Measure name="Puntos FIFA previos medios" column="num_puntos_fifa_previos" aggregator="avg" formatString="#,##0.00"/>
+    <Measure name="Mejor posición final" column="num_posicion_final" aggregator="min" formatString="#,##0"/>
+    <Measure name="Posición final media" column="num_posicion_final" aggregator="avg" formatString="#,##0.0"/>
+    <Measure name="Títulos" aggregator="sum" formatString="#,##0">
+      <MeasureExpression>
+        <SQL dialect="generic">CASE WHEN num_posicion_final = 1 THEN 1 ELSE 0 END</SQL>
+      </MeasureExpression>
+    </Measure>
+    <Measure name="Podios" aggregator="sum" formatString="#,##0">
+      <MeasureExpression>
+        <SQL dialect="generic">CASE WHEN num_posicion_final BETWEEN 1 AND 3 THEN 1 ELSE 0 END</SQL>
+      </MeasureExpression>
+    </Measure>
+
+    <CalculatedMember name="Diferencia de goles" dimension="Measures" formatString="#,##0">
+      <Formula>[Measures].[Goles a favor] - [Measures].[Goles en contra]</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Pasan fase de grupos" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Participaciones] = 0, NULL, [Measures].[Pasan fase de grupos] / [Measures].[Participaciones])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Debutantes" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Participaciones] = 0, NULL, [Measures].[Debutantes] / [Measures].[Participaciones])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="% Victorias" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Partidos jugados] = 0, NULL, [Measures].[Victorias] / [Measures].[Partidos jugados])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="Goles a favor por partido" dimension="Measures" formatString="#,##0.00">
+      <Formula>IIF([Measures].[Partidos jugados] = 0, NULL, [Measures].[Goles a favor] / [Measures].[Partidos jugados])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="Goles en contra por partido" dimension="Measures" formatString="#,##0.00">
+      <Formula>IIF([Measures].[Partidos jugados] = 0, NULL, [Measures].[Goles en contra] / [Measures].[Partidos jugados])</Formula>
+    </CalculatedMember>
+  </Cube>
+
+  <!-- ===================================================================== -->
+  <!--  CUBO 6: PENALTI TANDA                                                -->
+  <!-- ===================================================================== -->
+
+  <Cube name="Penalti tanda" caption="Penalti tanda" cache="true" enabled="true">
+    <Table name="f_penalti_tanda" schema="dw"/>
+
+    <DimensionUsage name="Fecha" source="Fecha" foreignKey="id_fecha"/>
+    <DimensionUsage name="Torneo" source="Torneo" foreignKey="id_torneo"/>
+    <DimensionUsage name="Fase" source="Fase" foreignKey="id_fase"/>
+    <DimensionUsage name="Selección" source="Selección" foreignKey="id_seleccion"/>
+    <DimensionUsage name="Selección rival" source="Selección" foreignKey="id_seleccion_rival"/>
+    <DimensionUsage name="Jugador" source="Jugador" foreignKey="id_jugador"/>
+
+    <Dimension name="Partido">
+      <Hierarchy hasAll="true" allMemberName="Todos los partidos">
+        <Level name="Partido" column="id_partido_nk" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Orden del lanzamiento">
+      <Hierarchy hasAll="true" allMemberName="Todos">
+        <Level name="Orden del lanzamiento" column="num_orden_lanzamiento" type="Numeric" uniqueMembers="false"/>
+      </Hierarchy>
+    </Dimension>
+
+    <Measure name="Lanzamientos" column="num_lanzamientos" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Convertidos" column="num_convertidos" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Fallados" column="num_fallados" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Tandas" column="id_partido_nk" aggregator="distinct-count" formatString="#,##0"/>
+
+    <CalculatedMember name="% Efectividad" dimension="Measures" formatString="0.0%">
+      <Formula>IIF([Measures].[Lanzamientos] = 0, NULL, [Measures].[Convertidos] / [Measures].[Lanzamientos])</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="Lanzamientos por tanda" dimension="Measures" formatString="#,##0.0">
+      <Formula>IIF([Measures].[Tandas] = 0, NULL, [Measures].[Lanzamientos] / [Measures].[Tandas])</Formula>
+    </CalculatedMember>
+  </Cube>
+
+  <!-- ===================================================================== -->
+  <!--  CUBO VIRTUAL: MUNDIAL (Equipo-Partido + Gol + Tarjeta)               -->
+  <!--  Dimensiones comunes: Fecha, Torneo, Fase, Estadio, Seleccion,        -->
+  <!--  Seleccion rival. Permite cuadrar goles y tarjetas (DW05 / DW06).     -->
+  <!-- ===================================================================== -->
+
+  <VirtualCube name="Mundial" caption="Mundial (goles y tarjetas)" defaultMeasure="Goles a favor">
+    <VirtualCubeDimension name="Fecha"/>
+    <VirtualCubeDimension name="Torneo"/>
+    <VirtualCubeDimension name="Fase"/>
+    <VirtualCubeDimension name="Estadio"/>
+    <VirtualCubeDimension name="Selección"/>
+    <VirtualCubeDimension cubeName="Equipo-Partido" name="Selección rival"/>
+
+    <VirtualCubeMeasure cubeName="Equipo-Partido" name="[Measures].[Partidos (equipo-partido)]"/>
+    <VirtualCubeMeasure cubeName="Equipo-Partido" name="[Measures].[Goles a favor]"/>
+    <VirtualCubeMeasure cubeName="Equipo-Partido" name="[Measures].[Amarillas]"/>
+    <VirtualCubeMeasure cubeName="Equipo-Partido" name="[Measures].[Rojas directas]"/>
+        <VirtualCubeMeasure cubeName="Gol" name="[Measures].[Goles marcados]"/>
+    <VirtualCubeMeasure cubeName="Tarjeta" name="[Measures].[Tarjetas]"/>
+
+    <!-- Auditoria: ambas deben ser 0 (reglas DW05 y DW06) -->
+    <CalculatedMember name="Descuadre goles (Equipo-Partido vs Gol)" dimension="Measures" formatString="#,##0">
+      <Formula>[Measures].[Goles a favor] - [Measures].[Goles marcados]</Formula>
+    </CalculatedMember>
+    <CalculatedMember name="Descuadre tarjetas (Equipo-Partido vs Tarjeta)" dimension="Measures" formatString="#,##0">
+      <Formula>([Measures].[Amarillas] + [Measures].[Rojas directas]) - [Measures].[Tarjetas]</Formula>
+    </CalculatedMember>
+  </VirtualCube>
+
+</Schema>
